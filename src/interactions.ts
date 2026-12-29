@@ -1,3 +1,4 @@
+import './gallery'
 const menu = document.querySelector<HTMLButtonElement>('.menu')!
 const header = document.querySelector('header')!
 function toggle(open: boolean) {
@@ -50,7 +51,7 @@ if (
     ([{ gsap }, { ScrollTrigger }]) => {
       gsap.registerPlugin(ScrollTrigger)
       gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-        document.querySelectorAll('.project,.row,section h2').forEach((el) => {
+        document.querySelectorAll('.row,section:not(#work) h2').forEach((el) => {
           gsap.from(el, {
             y: 24,
             opacity: 0.25,

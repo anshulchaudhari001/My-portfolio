@@ -701,3 +701,239 @@ footer .link {
     }
   }
 }
+
+/* The sculpture travels with the page until it reaches the gallery rail. */
+.travel {
+  z-index: 2;
+}
+.travel .stage {
+  pointer-events: none;
+}
+.travel .intro {
+  translate: calc(var(--travel, 0) * -6vw) 0;
+  opacity: calc(1 - var(--travel, 0) * 1.1);
+}
+.travel :is(.scroll, .controls) {
+  opacity: calc(1 - var(--travel, 0) * 2.8);
+}
+.gallery-nav,
+.wake {
+  display: none;
+}
+#work.cinematic {
+  padding: 0;
+  border: 0;
+  scroll-margin-top: -75px;
+}
+.cinematic .showcase {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 7vh;
+  isolation: isolate;
+}
+.cinematic .sectionhead {
+  margin-bottom: clamp(32px, 6vh, 80px);
+}
+.cinematic .work-meta,
+.cinematic .gallery-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cinematic .work-meta {
+  gap: 3vw;
+}
+.cinematic .work-meta > span {
+  font-size: 12px;
+}
+.gallery-nav button {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #ffffff50;
+  background: #080b13;
+}
+.gallery-nav button:hover {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+.gallery-nav button[aria-disabled='true'] {
+  opacity: 0.42;
+  cursor: default;
+  background: none;
+}
+.gallery-nav output {
+  color: white;
+  margin: 0 10px;
+  white-space: nowrap;
+  font-size: 14px;
+}
+.orbit-line {
+  width: clamp(90px, 10vw, 160px);
+  height: 2px;
+  background: #ffffff26;
+  margin: 0 20px;
+}
+.orbit-line b {
+  display: block;
+  background: #447aff;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(var(--path));
+  transform-origin: left;
+}
+.cinematic .gallery-window {
+  overflow: clip;
+  overflow-clip-margin: 8px;
+}
+.cinematic .reel {
+  display: flex;
+  will-change: transform;
+}
+.cinematic .project {
+  flex: 0 0 100%;
+  flex-direction: row;
+  margin: 0;
+  padding: 8px;
+  transform: scale(calc(1 - var(--distance, 0) * 0.16));
+  opacity: calc(1 - var(--distance, 0) * 0.85);
+}
+.cinematic .mockup {
+  width: min(62%, 94vh);
+  flex-shrink: 0;
+}
+.cinematic .project > div {
+  width: 35%;
+}
+.cinematic .project h3 {
+  font-size: min(7.6vw, 12vh);
+  margin: 18px 0 26px;
+}
+.cinematic .project .link {
+  font-size: 18px;
+}
+.cinematic .tags span {
+  background: #07090edd;
+}
+.cinematic .wake {
+  display: block;
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1;
+  overflow: clip;
+  background: radial-gradient(
+    ellipse 62% 56% at 74% 57%,
+    hsl(var(--tone) 87% 53%/0.17),
+    transparent
+  );
+}
+.wake svg {
+  width: 65vw;
+  position: absolute;
+  right: -19vw;
+  top: 50%;
+  opacity: 0.42;
+  color: hsl(var(--tone) 85% 65%);
+  transform: translateY(-50%) rotate(calc(var(--path) * 170deg)) scale(calc(1 + var(--path) * 0.15));
+  mask-image: linear-gradient(90deg, #0003, #000);
+}
+@media (max-width: 1150px) {
+  .cinematic .work-meta > span {
+    display: none;
+  }
+}
+@media (max-width: 960px) {
+  .work-meta {
+    display: flex;
+    align-items: center;
+  }
+}
+/* A shorter vertical sequence for phones and compact windows. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    #work:not(.cinematic) .showcase {
+      position: relative;
+      isolation: isolate;
+    }
+    #work:not(.cinematic) .wake {
+      display: block;
+      position: absolute;
+      z-index: -1;
+      inset: -60px -5vw 0;
+      overflow: clip;
+      pointer-events: none;
+    }
+    #work:not(.cinematic) .wake svg {
+      --tone: 226;
+      --path: 0;
+      width: min(105vw, 660px);
+      right: -39vw;
+      top: 140px;
+      animation: spin-contour linear both;
+      animation-timeline: view();
+    }
+    @keyframes spin-contour {
+      to {
+        rotate: 135deg;
+      }
+    }
+    #work:not(.cinematic) .mockup {
+      animation: open-frame linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 88%;
+    }
+    @keyframes open-frame {
+      from {
+        clip-path: inset(4% 22% 6% round 70px);
+        scale: 0.91;
+      }
+      to {
+        clip-path: inset(0 round 20px);
+        scale: 1;
+      }
+    }
+    @media (max-width: 960px) {
+      .stage {
+        animation: knot-exit linear both;
+        animation-timeline: view();
+        animation-range: exit 0% exit 100%;
+      }
+      @keyframes knot-exit {
+        to {
+          rotate: 75deg;
+          scale: 0.48;
+          translate: 18% 0;
+        }
+      }
+    }
+    #about p {
+      color: transparent;
+      background: linear-gradient(105deg, #eef1fa 42%, #939fb8 57%) 100% 0/260% 100%;
+      background-clip: text;
+      animation: read-across linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 52%;
+    }
+    @keyframes read-across {
+      to {
+        background-position: 0 0;
+      }
+    }
+  }
+}
+@media (forced-colors: active) {
+  #about p {
+    color: CanvasText;
+  }
+}
+.travel .intro:focus-within,
+.travel .controls:focus-within,
+.travel .scroll:focus-visible {
+  opacity: 1;
+}

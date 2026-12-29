@@ -71,11 +71,14 @@ export function mount(canvas: HTMLCanvasElement, form: number, pointer: { x: num
   const mat = new T.ShaderMaterial({ vertexShader, fragmentShader })
   const obj = new T.Mesh(geo, mat)
   scene.add(obj)
+  let compact = false
   function resize() {
-    const size = Math.min(
-      canvas.clientWidth * (innerWidth < 700 ? 1 : Math.min(devicePixelRatio, 1.6)),
-      1100,
-    )
+    const size = compact
+      ? 100
+      : Math.min(
+          canvas.clientWidth * (innerWidth < 700 ? 1 : Math.min(devicePixelRatio, 1.6)),
+          1100,
+        )
     renderer.setSize(size, size, false)
   }
   resize()
@@ -88,11 +91,19 @@ export function mount(canvas: HTMLCanvasElement, form: number, pointer: { x: num
   let lastFrame = 0
   function draw() {
     const now = performance.now()
-    if (lastFrame && now - lastFrame < (small ? 30 : 15)) {
+    if (lastFrame && now - lastFrame < (small || compact ? 30 : 15)) {
       frame = requestAnimationFrame(draw)
       return
     }
     lastFrame = now
+    const tiny =
+      scrollY > Math.max(705, Math.min(980, innerHeight * 0.96)) * 0.8 &&
+      innerWidth >= 961 &&
+      innerHeight >= 660
+    if (tiny !== compact) {
+      compact = tiny
+      resize()
+    }
     const a = location.search === '?poster' ? 0 : (performance.now() - start) * 0.00042
     x += (pointer.x - x) * 0.045
     y += (pointer.y - y) * 0.045
