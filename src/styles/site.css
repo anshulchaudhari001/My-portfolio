@@ -339,7 +339,7 @@ summary {
 .project + .project {
   margin-top: 75px;
 }
-.project:nth-child(odd) {
+.project:nth-child(even) {
   flex-direction: row-reverse;
 }
 .mockup {
@@ -606,7 +606,7 @@ footer {
     margin-bottom: 30px;
   }
   .project,
-  .project:nth-child(odd),
+  .project:nth-child(even),
   .split {
     flex-direction: column;
     gap: 22px;
