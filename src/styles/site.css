@@ -21,7 +21,7 @@
   scroll-behavior: smooth;
   scroll-padding-top: 75px;
 }
-body {
+main {
   overflow-x: clip;
 }
 a,
@@ -313,9 +313,11 @@ dialog::backdrop {
   backdrop-filter: blur(8px);
 }
 dialog form {
-  position: absolute;
-  top: 10px;
-  right: 10px;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  width: fit-content;
+  margin: 0 0 -40px auto;
   background: #07090e;
   border-radius: 50%;
 }

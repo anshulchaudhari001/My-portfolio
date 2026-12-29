@@ -90,7 +90,7 @@ if ('IntersectionObserver' in window) {
     },
     { rootMargin: '0px 0px -5% 0px' },
   )
-  const targets = ['.tech', '#about > div', '#contact h2', '#contact > div', 'details']
+  const targets = ['.tech', '#about > div', '#contact h2', '#contact > div']
   if (!CSS.supports('animation-timeline: view()'))
     targets.push('.project', '.row', 'section:not(#contact) h2')
   document.querySelectorAll(targets.join(',')).forEach((el) => observer.observe(el))
