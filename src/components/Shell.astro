@@ -1,0 +1,107 @@
+---
+import '../styles/site.css'
+import { profile as p } from '../content/profile'
+import { Copy } from './Copy'
+import { ArrowUpRight, ArrowUp, Menu, X, Search } from 'lucide-react'
+const { title, description = p.intro } = Astro.props
+const home = Astro.url.pathname === '/' ? '' : '/'
+const nav = ['Work', 'About', 'Experience', 'Journal']
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} — {p.name}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/mark.svg" />
+    <meta name="theme-color" content="#f6f5f0" />
+  </head>
+  <body>
+    <a href="#main" class="skip">
+      Skip to content
+    </a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href={home + '#home'} aria-label="Anshul Choudhari home">
+          <img src="/mark.svg" width="46" height="34" alt="" />
+          Anshul
+        </a>
+        <nav id="nav" aria-label="Main">
+          {nav.map((name) => (
+            <a href={home + '#' + name.toLowerCase()}>{name}</a>
+          ))}
+        </nav>
+        <div class="commands">
+          <button aria-label="Find a project or section" title="Search (Ctrl or ⌘ K)" class="find">
+            <Search size={20} />
+          </button>
+          <a class="pill" href="#contact">
+            Let's talk <ArrowUpRight size={17} />
+          </a>
+          <button class="menu" aria-label="Toggle menu" aria-controls="nav" aria-expanded="false">
+            <Menu />
+            <X />
+          </button>
+        </div>
+      </div>
+      <div class="progress"></div>
+    </header>
+    <dialog class="search" aria-label="Quick navigation">
+      <form method="dialog">
+        <button aria-label="Close search">
+          <X />
+        </button>
+      </form>
+      <label>
+        Go to
+        <input placeholder="Find projects, skills or pages" type="search" autofocus />
+      </label>
+      <div>
+        {[
+          ...p.projects.map((project) => [project.title, '/work/' + project.image + '/']),
+          ...nav.map((name) => [name, home + '#' + name.toLowerCase()]),
+          ['Skills', home + '#stack'],
+          ['Contact', '#contact'],
+          ['Résumé', p.resume],
+        ].map(([label, href]) => (
+          <a href={href}>
+            {label}
+            <ArrowUpRight size={17} />
+          </a>
+        ))}
+      </div>
+      <p hidden>No matches. Try another word.</p>
+    </dialog>
+    <main id="main">
+      <slot />
+    </main>
+    <footer id="contact">
+      <div class="wrap">
+        <h2>
+          Let’s talk<span>.</span>
+        </h2>
+        <div class="contact">
+          <a href={'mailto:' + p.email}>
+            {p.email} <ArrowUpRight />
+          </a>
+          <Copy email={p.email} client:load />
+        </div>
+        <div class="foot">
+          <small>
+            © {new Date().getFullYear()} {p.name}
+          </small>
+          <a href={p.github}>GitHub</a>
+          <a href={p.linkedin}>LinkedIn</a>
+          <a href="#main">
+            Back to top <ArrowUp size={16} />
+          </a>
+        </div>
+      </div>
+    </footer>
+    <script>
+      import '../interactions'
+    </script>
+  </body>
+</html>

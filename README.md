@@ -1,6 +1,6 @@
 # Creative developer portfolio
 
-A single static page with Astro, React, TypeScript, Tailwind and native CSS animations. Anshul Choudhari’s project descriptions link to public repositories. The SVG previews are illustrative.
+A static portfolio, three case studies and three engineering notes with Astro, React, TypeScript, Tailwind and native CSS animations. Anshul Choudhari’s project descriptions link to public repositories. The SVG previews are illustrative.
 
 ## Local setup
 
@@ -16,9 +16,9 @@ The optional design toolkit stays outside the production output. The installer r
 
 ## Personalization
 
-- Edit `src/content/profile.ts` for identity, availability, introduction, skills, experience and projects. Replace the example email before publishing. The profile schema accepts optional HTTPS URLs for github, linkedin, resume and each project's live and source links. Missing links are hidden.
-- Replace the artwork in `public/images`, edit the mark. Each tool uses its lowercase name without periods or spaces for its SVG filename.
-- Change color tokens and responsive typography in `src/styles/site.css`. Project reveals use IntersectionObserver and CSS. The page uses native vertical scrolling and respects reduced-motion preferences.
+- Edit `src/content/profile.ts` for identity, introduction, skills, experience and projects. The profile schema accepts optional HTTPS URLs for github, linkedin, resume and each project's live and source links.
+- Edit articles in `src/content/notes.ts`. The DevTrack dashboard comes from [its public repository](https://github.com/anshulchaudhari001/DevTrack-Project). The landscape uses an original, procedurally generated height map.
+- Change color tokens and responsive typography in `src/styles/site.css`. Project reveals use CSS view timelines. The page uses native vertical scrolling and respects reduced-motion preferences.
 - The technology logos come from [Simple Icons](https://simpleicons.org/) and belong to their respective brands. Manrope and IBM Plex Mono are self-hosted under the SIL Open Font License. License notices are in public/fonts.
 
 ## Verification

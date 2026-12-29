@@ -1,0 +1,26 @@
+---
+import Shell from '../../components/Shell.astro'
+import { notes } from '../../content/notes'
+import { profile } from '../../content/profile'
+export function getStaticPaths() {
+  return notes.map((note) => ({ params: { slug: note.slug }, props: { note } }))
+}
+const { note } = Astro.props
+const project = profile.projects[note.project]
+---
+
+<Shell title={note.title} description={note.paragraphs[0][1]}>
+  <article class="reading wrap">
+    <a href="/#journal">← Engineering journal</a>
+    <h1>{note.title}</h1>
+    {note.paragraphs.map(([heading, text]) => (
+      <section>
+        <h2>{heading}</h2>
+        <p>{text}</p>
+      </section>
+    ))}
+    <a class="pill" href={'/#project-' + project.image}>
+      Try the {project.title} sample
+    </a>
+  </article>
+</Shell>

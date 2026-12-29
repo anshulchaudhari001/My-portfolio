@@ -1,0 +1,47 @@
+---
+import Shell from '../../components/Shell.astro'
+import { profile } from '../../content/profile'
+import { notes } from '../../content/notes'
+export function getStaticPaths() {
+  return profile.projects.map((project, index) => ({
+    params: { slug: project.image },
+    props: { project, index },
+  }))
+}
+const { project, index } = Astro.props
+const shot = project.image === 'devtrack'
+const note = notes[index]
+---
+
+<Shell title={project.title} description={project.summary}>
+  <article class="reading wrap">
+    <a href="/#work">← Selected work</a>
+    <h1>{project.title}</h1>
+    <p>{project.summary}</p>
+    <div class="actions">
+      <a class="pill" href={'/#project-' + project.image}>
+        Try sample
+      </a>
+      <a href={project.source}>Source code ↗</a>
+      {project.live && <a href={project.live}>Live app ↗</a>}
+    </div>
+    <figure>
+      <img
+        src={shot ? '/images/dashboard.png' : '/images/' + project.image + '.svg'}
+        alt={project.title + ' interface'}
+      />
+      <figcaption>
+        {shot ? 'Dashboard screenshot from DevTrack' : 'Interface illustration with sample data'}
+      </figcaption>
+    </figure>
+    <h2>The problem</h2>
+    <p>{project.problem}</p>
+    <h2>How it works</h2>
+    <p>{project.story}</p>
+    <h2>Technology</h2>
+    <p>{project.stack.join(' · ')}</p>
+    <a class="entry" href={'/journal/' + note.slug + '/'}>
+      {note.title} ↗
+    </a>
+  </article>
+</Shell>

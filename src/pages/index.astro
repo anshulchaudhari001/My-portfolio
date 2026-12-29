@@ -1,375 +1,215 @@
 ---
-import '../styles/site.css'
-import '../styles/motion.css'
-import '../styles/identity.css'
-import '../styles/showcase.css'
-import Demo from '../components/Demo.astro'
-import { Copy } from '../components/Copy'
-import {
-  ArrowUpRight,
-  FileText,
-  Mail,
-  ArrowDown,
-  ArrowUp,
-  Menu,
-  X,
-  Mouse,
-  Plus,
-  Layers,
-  CodeXml,
-  Database,
-  Server,
-  Leaf,
-} from 'lucide-react'
+import Shell from '../components/Shell.astro'
 import { profile as p, tools } from '../content/profile'
-const nav = ['Home', 'Work', 'About', 'Stack', 'Experience']
-const expertise = [
-  [CodeXml, 'Full-stack development', 'Responsive interfaces, APIs and databases.'],
-  [Layers, 'Interface design', 'Layouts and components that work together.'],
-  [Database, 'Data modeling', 'Documents in MongoDB and relational data in SQL.'],
-] as const
-const process = [
-  [
-    'Discover',
-    'We define who the site is for and the most important thing a visitor should be able to do.',
-  ],
-  [
-    'Prototype',
-    'I sketch the key pages and build a working interaction to test the idea on a phone and a desktop.',
-  ],
-  [
-    'Build',
-    'I connect the interface to its data, check keyboard navigation and tune the motion on smaller devices.',
-  ],
-  ['Launch', 'We review the finished site, measure performance and document how to update it.'],
-]
+import { notes } from '../content/notes'
+import Demo from '../components/Demo.astro'
+import { ArrowDown, ArrowUpRight, ArrowRight, FileText, X, Plus, Mail } from 'lucide-react'
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>{p.name} — Full-Stack Developer</title>
-    <meta name="description" content={p.intro} />
-    <meta name="theme-color" content="#07090e" />
-    <link rel="icon" href="/mark.svg" />
-  </head>
-  <body>
-    <a class="skip" href="#main">
-      Skip to content
-    </a>
-    <header>
-      <span class="progress" aria-hidden="true"></span>
-      <div class="wrap bar flex items-center justify-between">
-        <a href="#home" class="brand flex items-center gap-3">
-          <img src="/mark.svg" alt="" width="39" height="36" />
-          <span>
-            Anshul <span>{p.name.split(' ')[1]}</span>
-          </span>
-        </a>
-        <nav id="nav" aria-label="Main">
-          {nav.map((name, i) => (
-            <a href={'#' + name.toLowerCase()} aria-current={i === 0 ? 'location' : undefined}>
-              {name}
-            </a>
-          ))}
-        </nav>
-        <div class="flex items-center gap-3">
-          <a href="#contact" class="talk btn" data-magnet>
-            Let’s talk <ArrowUpRight size={17} />
-          </a>
-          <button class="menu" aria-controls="nav" aria-label="Toggle menu" aria-expanded="false">
-            <Menu />
-            <X />
-          </button>
-        </div>
+<Shell title="Full-stack developer">
+  <section id="home" class="hero">
+    <div class="horizon" aria-hidden="true">
+      <div class="sun"></div>
+      <img class="ridge" src="/ridge.webp" alt="" fetchpriority="high" />
+      <svg
+        viewBox="0 0 170 100"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.3"
+        stroke-linecap="round"
+      >
+        {[
+          [4, 59, 1],
+          [42, 37, 0.7],
+          [68, 70, 0.55],
+          [105, 10, 0.88],
+          [118, 46, 0.55],
+          [146, 26, 0.42],
+        ].map(([x, y, k]) => (
+          <path transform={`translate(${x} ${y}) scale(${k})`} d="M0 0q8 0 12 6Q15 0 25 -3" />
+        ))}
+      </svg>
+    </div>
+    <div class="intro wrap">
+      <div class="role">
+        <i></i>Full-stack developer
       </div>
-    </header>
-    <main id="main">
-      <section id="home" class="hero wrap">
-        <div class="intro">
-          <div class="available">
-            <b /> Full-stack developer
-          </div>
-          <h1>
-            <span>Anshul</span>{' '}
-            <span>
-              Choudhari<em>.</em>
+      <h1>
+        <span>Anshul</span>{' '}
+        <span>
+          Choudhari<em>.</em>
+        </span>
+      </h1>
+      <p>{p.intro}</p>
+      <div class="actions">
+        <a class="pill" href="#work">
+          View my work <ArrowDown size={18} />
+        </a>
+        <a href={p.resume}>
+          <FileText size={17} />
+          Résumé <ArrowUpRight size={16} />
+        </a>
+      </div>
+    </div>
+    <div class="base wrap">
+      <a href={p.github}>
+        GitHub <ArrowUpRight size={15} />
+      </a>
+      <a href={p.linkedin}>
+        LinkedIn <ArrowUpRight size={15} />
+      </a>
+      <a href={'mailto:' + p.email}>
+        <Mail size={16} /> Email
+      </a>
+      <a class="down" href="#work">
+        Scroll to explore <ArrowDown size={17} />
+      </a>
+    </div>
+  </section>
+  <section id="work" class="dark">
+    <div class="wrap">
+      <div class="heading">
+        <h2>
+          Selected work<span>.</span>
+        </h2>
+        <a href={p.github + '?tab=repositories'}>
+          All repositories <ArrowUpRight size={17} />
+        </a>
+      </div>
+      {p.projects.map((project, i) => (
+        <article class="project">
+          <button
+            data-open={i}
+            class={'mockup ' + project.image}
+            aria-label={'Preview ' + project.title}
+          >
+            <img
+              loading="lazy"
+              src={'/images/' + project.image + '.svg'}
+              width="900"
+              height="560"
+              alt=""
+            />
+            <span class="project-pointer">
+              <ArrowUpRight />
             </span>
-          </h1>
-          <p>{p.intro}</p>
-          <div class="actions flex items-center gap-7">
-            <a class="btn primary" href="#work" data-magnet>
-              View my work <ArrowDown size={18} />
-            </a>
-            <a class="link" href={p.resume}>
-              <FileText size={17} /> Résumé <ArrowUpRight size={16} />
-            </a>
-          </div>
-        </div>
-        <div class="horizon" aria-hidden="true">
-          <svg viewBox="0 0 760 740" fill="none">
-            <defs>
-              <linearGradient id="rays" x1="0" x2="1" y1=".1" y2=".85">
-                <stop stop-color="#1030bc" />
-                <stop offset=".23" stop-color="#386cff" />
-                <stop offset=".4" stop-color="#c5f8ff" />
-                <stop offset=".52" stop-color="#4577ff" />
-                <stop offset=".68" stop-color="#1234ef" />
-                <stop offset=".84" stop-color="#7acbff" />
-                <stop offset="1" stop-color="#2a4bfe" />
-              </linearGradient>
-            </defs>
-            <g stroke="url(#rays)">
-              {Array.from({ length: 92 }, (_, i) => {
-                const t = i / 91
-                return (
-                  <path
-                    d={`M -40 ${480 + 240 * t} C ${300 - 90 * t} ${580 - 540 * t} ${535 - 200 * t} ${-210 + 495 * t} ${625 - 320 * t} ${170 + 315 * t} S ${5 + 660 * t} ${610 + 370 * t} 840 ${155 + 100 * t}`}
-                    stroke-width={1 + 0.9 * t}
-                    opacity={0.45 + 0.52 * Math.sin(t * Math.PI)}
-                  />
-                )
-              })}
-            </g>
-          </svg>
-        </div>
-        <div class="channels">
-          {p.github && (
-            <a href={p.github}>
-              GitHub <ArrowUpRight size={15} />
-            </a>
-          )}
-          {p.linkedin && (
-            <a href={p.linkedin}>
-              LinkedIn <ArrowUpRight size={15} />
-            </a>
-          )}
-          <a href={'mailto:' + p.email}>
-            <Mail size={16} /> Email
-          </a>
-        </div>
-        <a class="scroll mono" href="#work">
-          <Mouse size={19} />
-          Scroll to explore
-        </a>
-      </section>
-      <div class="wrap">
-        <section id="work" aria-label="Selected work">
-          <div class="sectionhead">
-            <h2>
-              Selected work<em>.</em>
-            </h2>
-            <a class="link" href={p.github + '?tab=repositories'}>
-              All repositories <ArrowUpRight size={18} />
-            </a>
-          </div>
-          <div class="projects">
-            {p.projects.map((project, i) => (
-              <article class="project">
-                <button
-                  class={'mockup ' + project.image}
-                  aria-label={'View ' + project.title + ' project'}
-                  data-open={i}
-                >
-                  <img
-                    src={'/images/' + project.image + '.svg'}
-                    loading="lazy"
-                    alt=""
-                    width="900"
-                    height="560"
-                  />
-                  <span class="project-pointer" aria-hidden="true">
-                    <ArrowUpRight size={29} />
-                  </span>
-                </button>
-                <div>
-                  <p class="mono">{project.kind}</p>
-                  <h3>{project.title}</h3>
-                  <p class="summary">{project.summary}</p>
-                  <div class="tags">
-                    {project.stack.map((tag) => (
-                      <span>{tag}</span>
-                    ))}
-                  </div>
-                  <div class="project-actions">
-                    <button class="link" data-open={i}>
-                      View project <ArrowUpRight size={18} />
-                    </button>
-                    <a class="link" href={project.source}>
-                      Code <ArrowUpRight size={16} />
-                    </a>
-                  </div>
-                </div>
-                <dialog data-case={project.image} aria-label={project.title}>
-                  <form method="dialog">
-                    <button aria-label="Close project">
-                      <X />
-                    </button>
-                  </form>
-                  <h3>{project.title}</h3>
-                  <Demo id={project.image} />
-                  <h4>The challenge</h4>
-                  <p>{project.problem}</p>
-                  <h4>How it works</h4>
-                  <p>{project.story}</p>
-                  {project.live && <a href={project.live}>Live site</a>}
-                  {project.source && <a href={project.source}>Source code</a>}
-                  <button class="share" aria-live="polite">
-                    Copy link
-                  </button>
-                </dialog>
-              </article>
-            ))}
-          </div>
-        </section>
-        <section id="about" class="split">
-          <h2>
-            About me<em>.</em>
-          </h2>
+          </button>
           <div>
-            <h3>Hi, I’m {p.name.split(' ')[0]}.</h3>
-            <p>{p.bio}</p>
-            {p.resume && (
-              <a class="btn" href={p.resume}>
-                View résumé <ArrowUpRight size={18} />
-              </a>
-            )}
-          </div>
-        </section>
-        <section id="expertise">
-          <h2>
-            Expertise<em>.</em>
-          </h2>
-          {expertise.map(([Icon, name, desc]) => (
-            <div class="row">
-              <Icon />
-              <h3>{name}</h3>
-              <p>{desc}</p>
-            </div>
-          ))}
-        </section>
-        <section id="stack">
-          <div class="sectionhead">
-            <h2>
-              Tech stack<em>.</em>
-            </h2>
-            <div class="filters flex flex-wrap gap-2">
-              {['All', ...Object.keys(tools)].map((key, i) => (
-                <button aria-pressed={i === 0} data-filter={key}>
-                  {key}
-                </button>
+            <small>{project.kind}</small>
+            <h3>{project.title}</h3>
+            <p>{project.summary}</p>
+            <ul>
+              {project.stack.map((text) => (
+                <li>{text}</li>
               ))}
+            </ul>
+            <div class="actions">
+              <a href={'/work/' + project.image + '/'}>
+                Case study <ArrowRight size={18} />
+              </a>
+              <button data-open={i}>
+                View project <ArrowUpRight size={16} />
+              </button>
             </div>
           </div>
-          <ul class="tech flex flex-wrap gap-3">
-            {Object.entries(tools).map(([group, list]) =>
-              list.map((tool) => (
-                <li data-group={group}>
-                  {tool === 'Express' ? (
-                    <Server />
-                  ) : tool === 'Spring Boot' ? (
-                    <Leaf />
-                  ) : ['MongoDB', 'MySQL'].includes(tool) ? (
-                    <Database />
-                  ) : (
-                    <img
-                      src={
-                        '/images/' +
-                        tool.toLowerCase().replaceAll(' ', '').replaceAll('.', '') +
-                        '.svg'
-                      }
-                      width="25"
-                      height="25"
-                      alt=""
-                    />
-                  )}
-                  {tool}
-                </li>
-              )),
-            )}
-          </ul>
-        </section>
-        <section id="experience">
-          <div class="sectionhead">
-            <h2>
-              Experience<em>.</em>
-            </h2>
-            <span class="mono">Internships</span>
-          </div>
-          {p.experience.map(([company, title, desc]) => (
-            <div class="row">
-              <span class="company">{company}</span>
-              <h3>{title}</h3>
-              <p>{desc}</p>
+          <dialog data-case={project.image} aria-label={project.title}>
+            <form method="dialog">
+              <button aria-label="Close project">
+                <X />
+              </button>
+            </form>
+            <h3>{project.title}</h3>
+            <Demo id={project.image} />
+            <p>{project.problem}</p>
+            <div class="actions">
+              <a href={'/work/' + project.image + '/'}>Case study</a>
+              <a href={project.source}>Code</a>
+              <button class="share">Copy link</button>
             </div>
-          ))}
-        </section>
-        <section id="process" class="split">
-          <h2>
-            My process<em>.</em>
-          </h2>
-          <div>
-            {process.map(([title, body]) => (
-              <details>
-                <summary>
-                  {title}
-                  <Plus />
-                </summary>
-                <p>{body}</p>
-              </details>
-            ))}
-          </div>
-        </section>
-        <section id="contact">
-          <svg class="echo" viewBox="0 0 700 700" fill="none" aria-hidden="true">
-            {Array.from({ length: 38 }, (_, i) => (
-              <ellipse
-                cx="350"
-                cy="350"
-                rx={300 - i * 3}
-                ry={100 + i * 2}
-                transform={`rotate(${i * 3.4} 350 350)`}
-                stroke="currentColor"
-              />
-            ))}
-          </svg>
-          <p class="mono">Have a project or role in mind?</p>
-          <h2>
-            Let’s talk<em>.</em>
-          </h2>
-          <div class="flex flex-wrap gap-5 items-center">
-            <a class="link" href={'mailto:' + p.email}>
-              {p.email} <ArrowUpRight />
-            </a>
-            <Copy email={p.email} client:load />
-          </div>
-          <div class="socials">
-            {p.github && (
-              <a href={p.github}>
-                GitHub <ArrowUpRight size={16} />
-              </a>
-            )}{' '}
-            {p.linkedin && (
-              <a href={p.linkedin}>
-                LinkedIn <ArrowUpRight size={16} />
-              </a>
-            )}
-          </div>
-        </section>
-        <footer class="flex justify-between items-center">
-          <small>
-            © {new Date().getFullYear()} {p.name}
-          </small>
-          <a href="#home" class="link">
-            Back to top <ArrowUp size={16} />
-          </a>
-        </footer>
+          </dialog>
+        </article>
+      ))}
+    </div>
+  </section>
+  <div class="wrap">
+    <section id="about" class="split">
+      <h2>
+        About me<span>.</span>
+      </h2>
+      <div>
+        <p>{p.bio}</p>
+        <a class="pill" href={p.resume}>
+          View résumé <ArrowUpRight size={18} />
+        </a>
       </div>
-    </main>
-    <script>
-      import '../interactions'
-    </script>
-  </body>
-</html>
+    </section>
+    <section id="stack">
+      <div class="heading">
+        <h2>
+          Toolkit<span>.</span>
+        </h2>
+        <div class="filters">
+          {['All', ...Object.keys(tools)].map((t, i) => (
+            <button data-filter={t} aria-pressed={i === 0}>
+              {t}
+            </button>
+          ))}
+        </div>
+      </div>
+      <ul class="tech">
+        {Object.entries(tools).map(([group, list]) =>
+          list.map((tool) => <li data-group={group}>{tool}</li>),
+        )}
+      </ul>
+      {[
+        [
+          'Discover',
+          'I start with the task that takes the most effort. For DevTrack, it was seeing where time went between commits.',
+        ],
+        [
+          'Prototype',
+          'I build a small working example, like the résumé matcher above, to test the interaction before adding a backend.',
+        ],
+        [
+          'Build and test',
+          'I connect the interface to the API, check how errors appear and test the main workflow with touch and keyboard.',
+        ],
+      ].map(([label, body]) => (
+        <details>
+          <summary>
+            {label}
+            <Plus />
+          </summary>
+          <p>{body}</p>
+        </details>
+      ))}
+    </section>
+    <section id="experience">
+      <h2>
+        Experience<span>.</span>
+      </h2>
+      {p.experience.map(([company, title, desc]) => (
+        <div class="row">
+          <strong>{company}</strong>
+          <h3>{title}</h3>
+          <p>{desc}</p>
+        </div>
+      ))}
+    </section>
+    <section id="journal">
+      <h2>
+        Engineering journal<span>.</span>
+      </h2>
+      {notes.map((note) => (
+        <a class="entry" href={'/journal/' + note.slug + '/'}>
+          <small>{note.category}</small>
+          {note.title}
+          <ArrowUpRight />
+        </a>
+      ))}
+    </section>
+  </div>
+  <script>
+    import '../showcase'
+  </script>
+</Shell>

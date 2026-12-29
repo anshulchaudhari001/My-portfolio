@@ -175,3 +175,18 @@ test('project links open working samples without leaving the portfolio', async (
   await dialog.getByText('Reset visit').click()
   await expect(dialog.getByRole('checkbox')).toBeHidden()
 })
+
+test('keyboard search connects case studies, journal entries and samples', async ({ page }) => {
+  await page.goto('/')
+  await page.keyboard.press('Control+k')
+  const field = page.getByRole('searchbox')
+  await field.fill('DevTrack')
+  await field.press('Enter')
+  await expect(page).toHaveURL(/work\/devtrack\/$/)
+  await page.getByRole('link', { name: /Why a focus timer/ }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Why a focus timer needs a deadline',
+  )
+  await page.getByRole('link', { name: /Try the DevTrack sample/ }).click()
+  await expect(page.getByRole('dialog', { name: 'DevTrack' })).toBeVisible()
+})
