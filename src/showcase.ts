@@ -1,3 +1,5 @@
+export {}
+
 const cases = Array.from(document.querySelectorAll<HTMLDialogElement>('dialog[data-case]'))
 const caseHash = (item: HTMLDialogElement) => '#project-' + item.dataset.case
 function revealCase(item: HTMLDialogElement) {

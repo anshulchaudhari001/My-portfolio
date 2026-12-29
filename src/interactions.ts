@@ -1,3 +1,5 @@
+export {}
+
 const menu = document.querySelector<HTMLButtonElement>('.menu')!
 const header = document.querySelector('header')!
 function toggle(open: boolean) {
