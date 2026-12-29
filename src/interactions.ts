@@ -1,3 +1,4 @@
+import './showcase'
 const menu = document.querySelector<HTMLButtonElement>('.menu')!
 const header = document.querySelector('header')!
 function toggle(open: boolean) {
@@ -29,10 +30,6 @@ function active() {
 }
 active()
 window.addEventListener('scroll', active, { passive: true })
-const dialogs = document.querySelectorAll('dialog')
-document
-  .querySelectorAll<HTMLButtonElement>('[data-open]')
-  .forEach((b) => (b.onclick = () => dialogs[Number(b.dataset.open)].showModal()))
 const motion = matchMedia('(prefers-reduced-motion: no-preference)')
 const filters = document.querySelectorAll<HTMLButtonElement>('[data-filter]')
 const skills = document.querySelectorAll<HTMLElement>('[data-group]')

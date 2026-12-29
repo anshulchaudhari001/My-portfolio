@@ -1,0 +1,44 @@
+---
+interface Props {
+  id: 'devtrack' | 'resume' | 'hcp'
+}
+const { id } = Astro.props
+---
+
+<section class="demo" aria-label="Interactive sample">
+  <p class="mono">Interactive sample</p>
+  {id === 'devtrack' && (
+    <>
+      <h4>Focus session</h4>
+      <div class="clock" role="timer">
+        25:00
+      </div>
+      <button data-start>Start</button>
+      <button data-reset>Reset</button>
+    </>
+  )}
+  {id === 'resume' && (
+    <>
+      <h4>Match a web developer role</h4>
+      <p>Required skills include React, Node.js and AWS. Try adding “Amazon Web Services”.</p>
+      <label>
+        Sample skills
+        <input type="text" value="React, Node" maxlength="160" autocomplete="off" />
+      </label>
+      <output></output>
+    </>
+  )}
+  {id === 'hcp' && (
+    <>
+      <h4>Visit follow-up</h4>
+      <p>“The clinician asked for a copy of the study. Send it on Friday.”</p>
+      <button data-log>Log sample visit</button>
+      <div class="record" hidden>
+        <label>
+          <input type="checkbox" /> Send study on Friday
+        </label>
+        <output>Pending</output>
+      </div>
+    </>
+  )}
+</section>

@@ -32,7 +32,7 @@ export const profile = schema.parse({
   linkedin: 'https://www.linkedin.com/in/anshul-choudhari-aa1046230/',
   resume: 'https://drive.google.com/file/d/1-b1juHk3cy12xpc4FFQ-q__lMt8d-fRN/view?usp=sharing',
   intro:
-    'I build tools that help people plan their work, tailor a résumé and turn notes into next steps.',
+    'I build web apps with React, Node.js and Spring Boot. Try the interactive demos below, from a focus timer to a résumé checker.',
   bio: 'I started with computer networks and cybersecurity. Now I build web apps, from the React components people use to the APIs that handle their data. I’m especially interested in the small decisions that make a tool easier to trust, like showing exactly which skills matched a job description.',
   projects: [
     {

@@ -2,9 +2,13 @@
 import '../styles/site.css'
 import '../styles/motion.css'
 import '../styles/identity.css'
+import '../styles/showcase.css'
+import Demo from '../components/Demo.astro'
 import { Copy } from '../components/Copy'
 import {
   ArrowUpRight,
+  FileText,
+  Mail,
   ArrowDown,
   ArrowUp,
   Menu,
@@ -85,13 +89,13 @@ const process = [
     <main id="main">
       <section id="home" class="hero wrap">
         <div class="intro">
-          <a class="available" href={p.github}>
-            <b /> {p.name} <ArrowUpRight size={14} />
-          </a>
+          <div class="available">
+            <b /> Full-stack developer
+          </div>
           <h1>
-            <span>Full-Stack</span>{' '}
+            <span>Anshul</span>{' '}
             <span>
-              Developer<em>.</em>
+              Choudhari<em>.</em>
             </span>
           </h1>
           <p>{p.intro}</p>
@@ -99,41 +103,52 @@ const process = [
             <a class="btn primary" href="#work" data-magnet>
               View my work <ArrowDown size={18} />
             </a>
-            <a class="link" href="#about">
-              About me <ArrowUpRight size={18} />
+            <a class="link" href={p.resume}>
+              <FileText size={17} /> Résumé <ArrowUpRight size={16} />
             </a>
           </div>
         </div>
         <div class="horizon" aria-hidden="true">
-          <svg viewBox="0 0 1440 680" preserveAspectRatio="none" fill="none">
+          <svg viewBox="0 0 760 740" fill="none">
             <defs>
-              <linearGradient id="rays">
-                <stop stop-color="#79b6ff" />
-                <stop offset=".16" stop-color="#376bff" />
-                <stop offset=".37" stop-color="#194efb" stop-opacity="0" />
-                <stop offset=".63" stop-color="#194efb" stop-opacity="0" />
-                <stop offset=".86" stop-color="#376bff" />
-                <stop offset="1" stop-color="#85bfff" />
+              <linearGradient id="rays" x1="0" x2="1" y1=".1" y2=".85">
+                <stop stop-color="#1030bc" />
+                <stop offset=".23" stop-color="#386cff" />
+                <stop offset=".4" stop-color="#c5f8ff" />
+                <stop offset=".52" stop-color="#4577ff" />
+                <stop offset=".68" stop-color="#1234ef" />
+                <stop offset=".84" stop-color="#7acbff" />
+                <stop offset="1" stop-color="#2a4bfe" />
               </linearGradient>
             </defs>
             <g stroke="url(#rays)">
-              {Array.from({ length: 36 }, (_, i) => (
-                <path
-                  d={`M-15 ${142 + i * 10} C 215 ${150 + i * 12} 280 ${550 - i * 5} 710 430 S 1190 ${110 + i * 13} 1455 ${185 + i * 9}`}
-                  opacity={0.24 + 0.71 * Math.sin((i * Math.PI) / 36) ** 4}
-                />
-              ))}
+              {Array.from({ length: 92 }, (_, i) => {
+                const t = i / 91
+                return (
+                  <path
+                    d={`M -40 ${480 + 240 * t} C ${300 - 90 * t} ${580 - 540 * t} ${535 - 200 * t} ${-210 + 495 * t} ${625 - 320 * t} ${170 + 315 * t} S ${5 + 660 * t} ${610 + 370 * t} 840 ${155 + 100 * t}`}
+                    stroke-width={1 + 0.9 * t}
+                    opacity={0.45 + 0.52 * Math.sin(t * Math.PI)}
+                  />
+                )
+              })}
             </g>
-            {Array.from({ length: 70 }, (_, i) => (
-              <circle
-                cx={i % 2 ? 1440 - ((i * 73) % 470) : (i * 79) % 470}
-                cy={120 + ((i * 139) % 440)}
-                r={i % 6 === 0 ? 1.8 : 0.9}
-                fill="#8dbaff"
-                opacity={0.2 + (i % 6) * 0.1}
-              />
-            ))}
           </svg>
+        </div>
+        <div class="channels">
+          {p.github && (
+            <a href={p.github}>
+              GitHub <ArrowUpRight size={15} />
+            </a>
+          )}
+          {p.linkedin && (
+            <a href={p.linkedin}>
+              LinkedIn <ArrowUpRight size={15} />
+            </a>
+          )}
+          <a href={'mailto:' + p.email}>
+            <Mail size={16} /> Email
+          </a>
         </div>
         <a class="scroll mono" href="#work">
           <Mouse size={19} />
@@ -146,7 +161,9 @@ const process = [
             <h2>
               Selected work<em>.</em>
             </h2>
-            <span class="mono">01 — 03</span>
+            <a class="link" href={p.github + '?tab=repositories'}>
+              All repositories <ArrowUpRight size={18} />
+            </a>
           </div>
           <div class="projects">
             {p.projects.map((project, i) => (
@@ -176,31 +193,32 @@ const process = [
                       <span>{tag}</span>
                     ))}
                   </div>
-                  <button class="link" data-open={i}>
-                    View project <ArrowUpRight size={18} />
-                  </button>
+                  <div class="project-actions">
+                    <button class="link" data-open={i}>
+                      View project <ArrowUpRight size={18} />
+                    </button>
+                    <a class="link" href={project.source}>
+                      Code <ArrowUpRight size={16} />
+                    </a>
+                  </div>
                 </div>
-                <dialog aria-label={project.title}>
+                <dialog data-case={project.image} aria-label={project.title}>
                   <form method="dialog">
                     <button aria-label="Close project">
                       <X />
                     </button>
                   </form>
-                  <img
-                    src={'/images/' + project.image + '.svg'}
-                    alt={project.title + ' interface illustration'}
-                    loading="lazy"
-                    width="900"
-                    height="560"
-                  />
                   <h3>{project.title}</h3>
-                  <p class="mono">Interface illustration</p>
+                  <Demo id={project.image} />
                   <h4>The challenge</h4>
                   <p>{project.problem}</p>
                   <h4>How it works</h4>
                   <p>{project.story}</p>
                   {project.live && <a href={project.live}>Live site</a>}
                   {project.source && <a href={project.source}>Source code</a>}
+                  <button class="share" aria-live="polite">
+                    Copy link
+                  </button>
                 </dialog>
               </article>
             ))}
