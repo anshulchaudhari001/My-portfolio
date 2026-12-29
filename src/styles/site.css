@@ -353,10 +353,10 @@ summary {
   font-size: 17px;
 }
 .row svg,
-.row time {
+.row .company {
   color: #87aaff;
 }
-.row time {
+.row .company {
   width: 16%;
 }
 .row:hover h3,
@@ -441,7 +441,7 @@ footer {
   .row p {
     margin: 0;
   }
-  .row time {
+  .row .company {
     width: auto;
   }
 }

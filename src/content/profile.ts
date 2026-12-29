@@ -6,15 +6,17 @@ export const schema = z.object({
   github: link,
   linkedin: link,
   resume: link,
-  available: z.boolean(),
+
   intro: z.string(),
   bio: z.string(),
   projects: z.array(
     z.object({
       title: z.string(),
       kind: z.string(),
-      image: z.enum(['orbit', 'forma', 'pulse']),
+      image: z.enum(['devtrack', 'resume', 'hcp']),
       stack: z.array(z.string()),
+      summary: z.string(),
+      problem: z.string(),
       story: z.string(),
       live: link,
       source: link,
@@ -22,47 +24,77 @@ export const schema = z.object({
   ),
   experience: z.array(z.tuple([z.string(), z.string(), z.string()])),
 })
+const github = 'https://github.com/anshulchaudhari001'
 export const profile = schema.parse({
-  name: 'Alex Morgan',
-  email: 'alex@example.com',
-  available: true,
+  name: 'Anshul Choudhari',
+  email: 'anshulchaudhari97@gmail.com',
+  github,
+  linkedin: 'https://www.linkedin.com/in/anshul-choudhari-aa1046230/',
+  resume: 'https://drive.google.com/file/d/1-b1juHk3cy12xpc4FFQ-q__lMt8d-fRN/view?usp=sharing',
   intro:
-    'I build fast, expressive websites and interactive experiences at the intersection of design and code.',
-  bio: 'I’m a full-stack developer who loves the details of an interface. I work from the first sketch through to the API behind it, with a particular interest in motion, accessibility and creative coding.',
+    'I build tools that help people plan their work, tailor a résumé and turn notes into next steps.',
+  bio: 'I started with computer networks and cybersecurity. Now I build web apps, from the React components people use to the APIs that handle their data. I’m especially interested in the small decisions that make a tool easier to trust, like showing exactly which skills matched a job description.',
   projects: [
     {
-      title: 'Orbit',
-      kind: 'Financial dashboard',
-      image: 'orbit',
-      stack: ['React', 'TypeScript', 'D3'],
+      title: 'DevTrack',
+      kind: 'Developer productivity',
+      image: 'devtrack',
+      stack: ['React', 'Node.js', 'MongoDB'],
+      summary:
+        'A workspace for planning tasks, timing focus sessions and reviewing GitHub activity.',
+      problem:
+        'A commit history shows what shipped. It leaves out time spent planning, debugging and reading code.',
       story:
-        'How do you make a year of spending legible in seconds? Orbit pairs a single balance curve with a category breakdown. A focusable timeline lets keyboard and pointer users explore the same daily totals.',
+        'DevTrack brings a Kanban board, a focus timer and GitHub activity into one dashboard. Developers can pick a task, start a session and compare time spent with their repository activity at the end of the week.',
+      source: github + '/DevTrack-Project',
+      live: 'https://dev-track-project.vercel.app',
     },
     {
-      title: 'Forma',
-      kind: 'Architecture studio',
-      image: 'forma',
-      stack: ['Astro', 'GSAP', 'Tailwind CSS'],
+      title: 'ATS Resume Maker',
+      kind: 'Job search',
+      image: 'resume',
+      stack: ['JavaScript', 'Express', 'Node.js'],
+      summary: 'A résumé editor that compares your skills with a job description as you type.',
+      problem:
+        'A keyword check can flag “AWS” as missing when the résumé already says “Amazon Web Services”.',
       story:
-        'An editorial archive for an architecture studio. A restrained grid keeps the photography in focus, while transitions preserve the visitor’s place as they move between projects.',
+        'The editor reads PDF and DOCX files, checks common synonyms and highlights matches and gaps. The score gives technical skills 70% of the weight. Applicants can inspect the terms behind the score before deciding what to rewrite.',
+      source: github + '/ATS-Friendly-Resume-Maker',
     },
     {
-      title: 'Pulse',
-      kind: 'Audio workspace',
-      image: 'pulse',
-      stack: ['Web Audio', 'React', 'Node.js'],
+      title: 'HCP CRM',
+      kind: 'Healthcare software',
+      image: 'hcp',
+      stack: ['React', 'FastAPI', 'LangGraph'],
+      summary:
+        'A tool that turns field representatives’ visit notes into structured records and follow-ups.',
+      problem:
+        'After a visit, a representative may have a paragraph of notes with the next action buried in the middle.',
       story:
-        'A browser workspace for arranging field recordings. Each sound has a distinct waveform, a keyboard shortcut and a mute control. The timeline separates playback from the visual updates.',
+        'A LangGraph workflow extracts a summary, sentiment and follow-up actions. The React interface lets a representative log or edit the interaction, and a FastAPI backend stores the record in PostgreSQL.',
+      source: github + '/hcp-crm-ai',
     },
   ],
   experience: [
-    ['2024 — Now', 'Independent developer', 'Creative websites and interactive tools'],
-    ['2022 — 2024', 'Frontend developer', 'Design systems and data visualization'],
-    ['2020 — 2022', 'Web designer', 'Brand identities and editorial websites'],
+    [
+      'BlackFly Solutions',
+      'Web development intern',
+      'Built reusable React components and connected them to REST APIs.',
+    ],
+    [
+      'Prodigy Infotech',
+      'Cybersecurity intern',
+      'Worked on cybersecurity projects in June and July 2024.',
+    ],
+    [
+      'MSIT Services',
+      'Networking intern',
+      'Configured routers, switches and firewalls in March and April 2023.',
+    ],
   ],
 })
 export const tools = {
   Frontend: ['React', 'Astro', 'TypeScript', 'Tailwind CSS'],
-  Backend: ['Node.js', 'PostgreSQL', 'Redis'],
-  Creative: ['Three.js', 'Figma', 'Blender', 'GSAP'],
+  Backend: ['Node.js', 'Express', 'Spring Boot'],
+  Databases: ['MongoDB', 'PostgreSQL', 'MySQL'],
 }

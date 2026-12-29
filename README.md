@@ -1,6 +1,6 @@
 # Creative developer portfolio
 
-A single static page with Astro, React, TypeScript, Tailwind and native CSS animations. Alex Morgan, the experience timeline and all three project concepts are sample content.
+A single static page with Astro, React, TypeScript, Tailwind and native CSS animations. Anshul Choudhari’s project descriptions link to public repositories. The SVG previews are illustrative.
 
 ## Local setup
 
@@ -17,7 +17,7 @@ The optional design toolkit stays outside the production output. The installer r
 ## Personalization
 
 - Edit `src/content/profile.ts` for identity, availability, introduction, skills, experience and projects. Replace the example email before publishing. The profile schema accepts optional HTTPS URLs for github, linkedin, resume and each project's live and source links. Missing links are hidden.
-- Replace the artwork in `public/images`, edit the mark and update the concept and sample labels in `src/pages/index.astro` when using real work. Each tool uses its lowercase name without periods or spaces for its SVG filename.
+- Replace the artwork in `public/images`, edit the mark. Each tool uses its lowercase name without periods or spaces for its SVG filename.
 - Change color tokens and responsive typography in `src/styles/site.css`. Project reveals use IntersectionObserver and CSS. The page uses native vertical scrolling and respects reduced-motion preferences.
 - The technology logos come from [Simple Icons](https://simpleicons.org/) and belong to their respective brands. Manrope and IBM Plex Mono are self-hosted under the SIL Open Font License. License notices are in public/fonts.
 
@@ -35,4 +35,4 @@ Set CHROMIUM_PATH to use a local executable for Playwright. Visual baselines use
 
 ## Deployment
 
-After replacing the sample content, import the repository into Vercel with Node 24, npm ci, npm run build and dist as the output directory. No API keys are required. Check the live HTTPS redirect, headers and browser console before sharing the site. The local server does not apply Vercel response headers.
+Import the repository into Vercel with Node 24, npm ci, npm run build and dist as the output directory. No API keys are required. Check the live HTTPS redirect, headers and browser console before sharing the site. The local server does not apply Vercel response headers.

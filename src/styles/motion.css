@@ -24,13 +24,13 @@
   translate: -50% -50%;
   scale: 0.55;
 }
-.project:has(.orbit) {
+.project:has(.devtrack) {
   --accent: #8ab4ff;
 }
-.project:has(.forma) {
+.project:has(.resume) {
   --accent: #e4c6a5;
 }
-.project:has(.pulse) {
+.project:has(.hcp) {
   --accent: #c9b8ff;
 }
 .project:focus-within > div h3,
@@ -263,7 +263,7 @@ details[open] summary::after {
   details svg,
   .row svg,
   .row h3,
-  .row time,
+  .row .company,
   .row p,
   .project h3,
   summary svg,
