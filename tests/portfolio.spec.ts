@@ -90,3 +90,66 @@ for (const width of [1440, 390]) {
     await expect(page.locator('.horizon svg')).toHaveCSS('animation-name', 'none')
   })
 }
+
+test('scroll position drives project framing, focus and motion preferences take priority', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1366, height: 820 })
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/')
+  await page.evaluate(() => document.fonts.ready)
+  const art = page.locator('.mockup').first()
+  const top = await art.evaluate((el) => el.getBoundingClientRect().top + scrollY)
+  const move = async (y: number) =>
+    page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), y)
+  const clip = () => art.evaluate((el) => getComputedStyle(el).clipPath)
+  await move(top - 720)
+  await expect(art).toHaveCSS('animation-name', 'expand-frame')
+  await expect.poll(clip).toMatch(/inset\([1-9]/)
+  const intermediate = await clip()
+  await move(top - 230)
+  await expect.poll(clip).not.toBe(intermediate)
+  await move(top - 720)
+  await expect.poll(clip).toBe(intermediate)
+  await move(top - 230)
+  await art.hover({ position: { x: 90, y: 80 } })
+  const pointer = art.locator('.project-pointer')
+  await expect(pointer).toHaveCSS('opacity', '1')
+  const initial = await pointer.boundingBox()
+  await art.hover({ position: { x: 350, y: 190 } })
+  await expect.poll(async () => (await pointer.boundingBox())!.x).toBeGreaterThan(initial!.x + 140)
+  await art.click()
+  await expect(page.getByRole('dialog')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(art).toBeFocused()
+  await page.mouse.move(0, 0)
+  await page.getByRole('button', { name: 'Backend' }).click()
+  await expect(page.locator('.tech li:visible')).toHaveCount(3)
+  await page.getByText('Discover', { exact: true }).click()
+  await expect(page.locator('details[open] p')).toBeVisible()
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(art).toHaveCSS('animation-name', 'none')
+  await expect(art).toHaveCSS('transform', 'none')
+  await expect(page.locator('.project-pointer').first()).toHaveCSS('opacity', '0')
+})
+
+test('touch layouts do not require hover to open or dismiss projects', async ({ browser }) => {
+  const page = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+    reducedMotion: 'no-preference',
+  })
+  try {
+    await page.goto('http://127.0.0.1:4173/')
+    const art = page.locator('.mockup').first()
+    await art.tap()
+    await expect(page.getByRole('dialog')).toBeVisible()
+    await page.getByRole('button', { name: 'Close project' }).tap()
+    await expect(page.getByRole('dialog')).toBeHidden()
+    await expect(art.locator('.project-pointer')).toHaveCSS('opacity', '0')
+    await expect(page.locator('.mockup').nth(1)).toHaveCSS('animation-name', 'expand-frame')
+  } finally {
+    await page.close()
+  }
+})

@@ -28,7 +28,12 @@ a,
 button,
 summary {
   cursor: pointer;
-  transition: 0.24s ease;
+  transition:
+    color 0.24s,
+    background-color 0.24s,
+    border-color 0.24s,
+    box-shadow 0.24s,
+    transform 0.24s;
 }
 :focus-visible {
   outline: 3px solid #85aeff;
@@ -274,9 +279,7 @@ summary {
   width: 100%;
   transition: transform 0.65s;
 }
-.mockup:hover img {
-  transform: scale(1.04);
-}
+
 .project > div {
   width: 32%;
 }
@@ -376,16 +379,11 @@ summary:hover {
   border-radius: 12px;
   transition: 0.25s;
 }
-.tech li:hover {
-  background: #172658;
-  transform: translateY(-4px);
-}
+
 .tech img {
   transition: 0.35s;
 }
-.tech li:hover img {
-  transform: rotate(12deg) scale(1.18);
-}
+
 details {
   border-bottom: 1px solid var(--line);
   padding: 18px 0;
@@ -637,63 +635,5 @@ h1 em {
   }
   .project > div {
     padding: 0;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll()) {
-    .progress {
-      animation: reading linear both;
-      animation-timeline: scroll(root);
-    }
-    @keyframes reading {
-      to {
-        transform: scaleX(1);
-      }
-    }
-  }
-  @supports (animation-timeline: view()) {
-    .hero {
-      view-timeline-name: --intro;
-    }
-    .horizon svg {
-      animation: drift linear both;
-      animation-timeline: --intro;
-      animation-range: exit 0% exit 100%;
-    }
-    @keyframes drift {
-      to {
-        translate: 0 9%;
-        scale: 1.07;
-      }
-    }
-  }
-  .project.enter .mockup {
-    animation: unfold 0.75s cubic-bezier(0.2, 0.75, 0.25, 1) both;
-  }
-  .project.enter > div,
-  .row.enter,
-  .split > div.enter,
-  #contact h2.enter {
-    animation: lift 0.6s cubic-bezier(0.2, 0.75, 0.25, 1) both;
-  }
-  @keyframes unfold {
-    from {
-      clip-path: inset(0 3% 10% round 24px);
-      translate: 0 22px;
-    }
-    to {
-      clip-path: inset(0 round 20px);
-    }
-  }
-  @keyframes lift {
-    from {
-      opacity: 0.65;
-      translate: 0 16px;
-    }
-  }
-  .enter:focus-within,
-  .enter:focus-within .mockup,
-  .enter:focus-within > div {
-    animation: none;
   }
 }

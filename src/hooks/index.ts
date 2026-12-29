@@ -32,33 +32,3 @@ export function useClipboard() {
     },
   }
 }
-function usePointerEffect(selector: string, tilt: boolean) {
-  const reduced = useReducedMotion(),
-    fine = useMediaQuery('(hover:hover) and (pointer:fine)')
-  useEffect(() => {
-    if (reduced || !fine) return
-    const cleanups = Array.from(document.querySelectorAll<HTMLElement>(selector), (el) => {
-      const reset = () => {
-        el.style.transform = ''
-      }
-      const move = (e: PointerEvent) => {
-        const rect = el.getBoundingClientRect(),
-          x = (e.clientX - rect.left) / rect.width - 0.5,
-          y = (e.clientY - rect.top) / rect.height - 0.5
-        el.style.transform = tilt
-          ? 'perspective(950px) rotateY(' + x * 7 + 'deg) rotateX(' + -y * 7 + 'deg)'
-          : 'translate(' + x * 12 + 'px,' + y * 10 + 'px)'
-      }
-      el.addEventListener('pointermove', move)
-      el.addEventListener('pointerleave', reset)
-      return () => {
-        reset()
-        el.removeEventListener('pointermove', move)
-        el.removeEventListener('pointerleave', reset)
-      }
-    })
-    return () => cleanups.forEach((fn) => fn())
-  }, [reduced, fine, selector, tilt])
-}
-export const useMagneticEffect = () => usePointerEffect('[data-magnet]', false)
-export const useTilt = () => usePointerEffect('.mockup', true)

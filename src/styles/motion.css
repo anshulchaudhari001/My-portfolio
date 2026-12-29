@@ -1,0 +1,410 @@
+:root {
+  --settle: cubic-bezier(0.2, 0.76, 0.24, 1);
+  /* Keep animation-timeline separate from the shorthand during CSS minification. */
+  --scrub: linear both;
+}
+.mockup {
+  position: relative;
+  isolation: isolate;
+}
+.project-pointer {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  aspect-ratio: 1;
+  color: #101424;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 8px 28px #0003;
+  opacity: 0;
+  pointer-events: none;
+  translate: -50% -50%;
+  scale: 0.55;
+}
+.project:has(.orbit) {
+  --accent: #8ab4ff;
+}
+.project:has(.forma) {
+  --accent: #e4c6a5;
+}
+.project:has(.pulse) {
+  --accent: #c9b8ff;
+}
+.project:focus-within > div h3,
+.project:hover > div h3 {
+  color: var(--accent);
+}
+.project .link:focus-visible,
+.project .link:hover {
+  color: var(--accent);
+}
+dialog button:is(:hover, :focus-visible) {
+  background: white;
+  color: #090d17;
+}
+.tech li:hover {
+  background: #172658;
+}
+summary:focus-visible,
+details[open] summary {
+  color: #94b5ff;
+}
+.link,
+.row,
+summary {
+  position: relative;
+}
+.link::after,
+.row::after,
+summary::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--accent, #6897ff);
+  pointer-events: none;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+summary::after {
+  bottom: -18px;
+}
+:is(.link, summary):is(:hover, :focus-visible)::after,
+.row:hover::after,
+details[open] summary::after {
+  transform: scaleX(1);
+}
+.link:hover,
+.link:focus-visible {
+  text-decoration: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes lift {
+    from {
+      opacity: 0.55;
+      translate: 0 24px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+  @keyframes reading {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes drift {
+    to {
+      translate: 0 15%;
+      scale: 1.18;
+      rotate: -5deg;
+    }
+  }
+  @keyframes separate {
+    to {
+      translate: var(--shift) 0;
+    }
+  }
+  @keyframes expand-frame {
+    from {
+      clip-path: inset(8% 9% 10% round 48px);
+      scale: 0.96;
+    }
+    to {
+      clip-path: inset(0 round 20px);
+      scale: 1;
+    }
+  }
+  @keyframes float-art {
+    from {
+      scale: 1.1;
+      translate: 0 4%;
+    }
+    50% {
+      scale: 1;
+      translate: 0 0;
+    }
+    to {
+      scale: 1.1;
+      translate: 0 -4%;
+    }
+  }
+  @keyframes draw {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes reveal-title {
+    from {
+      clip-path: inset(0 -6% 60% -6%);
+      translate: 0 0.35em;
+    }
+    to {
+      clip-path: inset(-15% -6% -25% -6%);
+      translate: 0 0;
+    }
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+      scale: 0.97;
+      translate: 0 16px;
+    }
+  }
+  @keyframes gleam {
+    from {
+      transform: translateX(-130%) skewX(-20deg);
+    }
+    to {
+      transform: translateX(130%) skewX(-20deg);
+    }
+  }
+
+  /* The page always owns the scroll. All effects leave layout and scroll offsets intact. */
+  @supports (animation-timeline: scroll()) {
+    .progress {
+      animation: reading var(--scrub);
+      animation-timeline: scroll(root);
+    }
+  }
+  @supports (animation-timeline: view()) {
+    .hero {
+      view-timeline-name: --intro;
+    }
+    .horizon svg {
+      animation: drift var(--scrub);
+      animation-timeline: --intro;
+      animation-range: exit 0% exit 100%;
+    }
+    h1 span {
+      --shift: -10%;
+      animation:
+        arrive 0.78s var(--settle) both,
+        separate linear both;
+      animation-timeline: auto, --intro;
+      animation-range:
+        normal,
+        exit 0% exit 70%;
+    }
+    h1 span + span {
+      --shift: 10%;
+      animation-delay: 0.08s, 0s;
+    }
+    #work h2,
+    #about h2,
+    #expertise h2,
+    #stack h2,
+    #experience h2,
+    #process h2 {
+      animation: reveal-title var(--scrub);
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    .project {
+      view-timeline-name: --case;
+    }
+    .project .mockup {
+      animation: expand-frame var(--scrub);
+      animation-timeline: --case;
+      animation-range: entry 0% entry 72%;
+    }
+    .mockup img {
+      animation: float-art var(--scrub);
+      animation-timeline: --case;
+      animation-range: cover 0% cover 100%;
+    }
+    .project > div,
+    .row {
+      animation: lift var(--scrub);
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    .row {
+      view-timeline-name: --line;
+      border-bottom-color: transparent;
+    }
+    .row::before {
+      content: '';
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 1px;
+      background: var(--line);
+      transform-origin: left;
+      animation: draw var(--scrub);
+      animation-timeline: --line;
+      animation-range: entry 0% cover 38%;
+    }
+    .project:focus-within :is(.mockup, .mockup img),
+    .project:focus-within > div {
+      animation: none;
+    }
+  }
+  .enter {
+    animation: lift 0.58s var(--settle) backwards;
+  }
+  .enter:focus-within {
+    animation: none;
+  }
+  details[open] p {
+    animation: lift 0.38s var(--settle);
+  }
+  details svg,
+  .row svg,
+  .row h3,
+  .row time,
+  .row p,
+  .project h3,
+  summary svg,
+  .brand img {
+    transition:
+      transform 0.4s var(--settle),
+      color 0.24s;
+  }
+  @supports (interpolate-size: allow-keywords) {
+    details {
+      interpolate-size: allow-keywords;
+    }
+    details::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size 0.32s var(--settle),
+        content-visibility 0.32s allow-discrete;
+    }
+    details[open]::details-content {
+      block-size: auto;
+    }
+  }
+  dialog[open],
+  .open nav {
+    animation: appear 0.3s var(--settle);
+  }
+  dialog[open]::backdrop {
+    animation: dim 0.25s ease-out;
+  }
+  @keyframes dim {
+    from {
+      opacity: 0;
+    }
+  }
+  .row::after,
+  .link::after,
+  summary::after {
+    transition: transform 0.46s var(--settle);
+  }
+  .tags span {
+    transition:
+      color 0.26s,
+      border-color 0.26s;
+  }
+  .project:is(:hover, :focus-within) .tags span {
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    color: #fff;
+  }
+  .btn,
+  .copy {
+    position: relative;
+    overflow: hidden;
+  }
+  .btn::before,
+  .copy::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transform: translateX(-130%);
+    background: linear-gradient(100deg, transparent 25%, #ffffff50 50%, transparent 75%);
+  }
+  :is(.btn, .copy):is(:hover, :focus-visible)::before {
+    animation: gleam 0.68s var(--settle);
+  }
+  .link:focus-visible svg {
+    transform: translate(3px, -3px);
+  }
+  .project-pointer {
+    transition:
+      scale 0.32s var(--settle),
+      opacity 0.2s,
+      translate 0.19s ease-out;
+  }
+  .mockup:focus-visible .project-pointer {
+    opacity: 1;
+    scale: 1;
+    translate: calc(-50% + 4px) -50%;
+  }
+  .brand:is(:hover, :focus-visible) img {
+    transform: skewX(-12deg) translateX(-3px);
+  }
+  dialog button:hover svg {
+    rotate: 90deg;
+  }
+  dialog button svg {
+    transition: rotate 0.32s var(--settle);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    [data-magnet] {
+      transform: translate(calc(var(--x, 0) * 12px), calc(var(--y, 0) * 10px));
+    }
+    .horizon g {
+      transform: translate(calc(var(--x, 0) * 30px), calc(var(--y, 0) * 55px));
+      transition: transform 0.65s var(--settle);
+    }
+    .mockup:hover {
+      transform: perspective(1100px) rotateY(calc(var(--x, 0) * 6deg))
+        rotateX(calc(var(--y, 0) * -6deg));
+    }
+    .mockup:hover .project-pointer {
+      opacity: 1;
+      scale: 1;
+      left: clamp(44px, calc((var(--x, 0) + 0.5) * 100%), 100% - 44px);
+      top: clamp(44px, calc((var(--y, 0) + 0.5) * 100%), 100% - 44px);
+      translate: -50% -50%;
+    }
+    .mockup:hover img {
+      transform: scale(1.045);
+    }
+    .row:hover h3 {
+      transform: translateX(10px);
+    }
+    .row:hover svg {
+      transform: rotate(-10deg) scale(1.18);
+    }
+    .row:hover time {
+      transform: translateX(6px);
+      color: white;
+    }
+    .tech li:hover {
+      transform: translateY(-5px);
+      box-shadow: inset 0 0 0 1px #628bff77;
+    }
+    .tech li:hover img {
+      transform: rotate(-10deg) scale(1.18);
+    }
+  }
+  :is(button, .btn, summary, .link):active {
+    scale: 0.97;
+  }
+  @media (max-width: 760px) {
+    h1 span {
+      --shift: -5%;
+    }
+    h1 span + span {
+      --shift: 5%;
+    }
+    .project .mockup {
+      animation-timeline: view();
+    }
+  }
+}
