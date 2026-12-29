@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" font-family="sans-serif" fill="#182342">
+<defs><linearGradient id="a" x2=".8" y2="1"><stop stop-color="#6a88fc"/><stop offset="1" stop-color="#142c89"/></linearGradient><linearGradient id="b" x2="0" y2="1"><stop stop-color="#618bff" stop-opacity=".7"/><stop offset="1" stop-color="white"/></linearGradient></defs>
+<path fill="url(#a)" d="M0 0h900v560H0z"/><rect x="86" y="74" width="728" height="434" rx="20" opacity=".3"/><rect x="86" y="63" width="728" height="434" rx="20" fill="#f3f6ff"/>
+<rect x="106" y="144" width="448" height="320" rx="16" fill="white"/><rect x="568" y="144" width="224" height="320" rx="16" fill="white"/>
+<circle cx="129" cy="106" r="11" stroke="#3263ff" stroke-width="7" fill="none"/><text x="153" y="115" font-size="26" font-weight="bold">Orbit</text>
+<text x="301" y="111" font-size="14">Overview　　 Activity　　 Wallets　　 Reports</text><circle cx="759" cy="104" r="18" fill="#3263ff"/>
+<text x="132" y="187">Total balance</text><text x="130" y="235" font-size="40" font-weight="bold">$48,230.56</text><text x="390" y="230" fill="#058877">+ 12.8%</text>
+<path d="M130 369 154 362 172 373 200 326 226 345 246 330 280 362 310 316 327 323 367 270 385 304 418 291 438 307 475 270 493 277 530 238V420H130" fill="url(#b)"/>
+<path d="M130 369 154 362 172 373 200 326 226 345 246 330 280 362 310 316 327 323 367 270 385 304 418 291 438 307 475 270 493 277 530 238" stroke="#285eff" fill="none" stroke-width="4"/>
+<text x="132" y="440" font-size="13">Jan　　　 Mar　　　 May　　　 Jul　　　 Sep　　　 Nov</text>
+<text x="590" y="187">Expenses</text><g fill="none" stroke-width="27"><circle cx="680" cy="288" r="61" stroke="#acf3d9"/><circle cx="680" cy="288" r="61" stroke="#9db3ff" stroke-dasharray="270 400"/><circle cx="680" cy="288" r="61" stroke="#335eff" stroke-dasharray="160 400"/></g><text x="647" y="294" font-size="19">$2,451</text><text x="593" y="408">Housing　　　 42%</text><text x="593" y="435">Travel　　　　 28%</text></svg>

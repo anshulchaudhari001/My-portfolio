@@ -1,0 +1,285 @@
+---
+import '../styles/site.css'
+import Art, { Copy } from '../components/Art'
+import {
+  ArrowUpRight,
+  ArrowDown,
+  ArrowUp,
+  Menu,
+  X,
+  Mouse,
+  Plus,
+  Layers,
+  CodeXml,
+  Box,
+} from 'lucide-react'
+import { profile as p, tools } from '../content/profile'
+const nav = ['Home', 'Work', 'About', 'Stack', 'Experience']
+const expertise = [
+  [CodeXml, 'Full-stack development', 'Responsive interfaces, APIs and databases.'],
+  [Layers, 'Interface design', 'Layouts and components that work together.'],
+  [Box, 'Creative coding', 'Interactive 3D scenes and motion for the web.'],
+] as const
+const process = [
+  [
+    'Discover',
+    'We define who the site is for and the most important thing a visitor should be able to do.',
+  ],
+  [
+    'Prototype',
+    'I sketch the key pages and build a working interaction to test the idea on a phone and a desktop.',
+  ],
+  [
+    'Build',
+    'I connect the interface to its data, check keyboard navigation and tune the motion on smaller devices.',
+  ],
+  ['Launch', 'We review the finished site, measure performance and document how to update it.'],
+]
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{p.name} — Creative Developer</title>
+    <meta name="description" content={p.intro} />
+    <meta name="theme-color" content="#07090e" />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="preload" href="/images/form0.webp" as="image" fetchpriority="high" />
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <header>
+      <div class="wrap bar flex items-center justify-between">
+        <a href="#home" class="brand flex items-center gap-3">
+          <img src="/mark.svg" alt="" width="39" height="36" />
+          {p.name}
+        </a>
+        <nav id="nav" aria-label="Main">
+          {nav.map((name, i) => (
+            <a href={'#' + name.toLowerCase()} aria-current={i === 0 ? 'location' : undefined}>
+              {name}
+            </a>
+          ))}
+        </nav>
+        <div class="flex items-center gap-3">
+          <a href="#contact" class="talk btn" data-magnet>
+            Let’s talk <ArrowUpRight size={17} />
+          </a>
+          <button class="menu" aria-controls="nav" aria-label="Toggle menu" aria-expanded="false">
+            <Menu />
+            <X />
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section id="home" class="hero wrap">
+        <div class="intro">
+          {p.available && (
+            <div class="available">
+              <b />
+              Available for work
+            </div>
+          )}
+          <h1>
+            <span>Creative</span>{' '}
+            <span>
+              Developer<em>.</em>
+            </span>
+          </h1>
+          <p>
+            I’m <strong>{p.name}</strong>. {p.intro}
+          </p>
+          <div class="actions flex items-center gap-7">
+            <a class="btn primary" href="#work" data-magnet>
+              View my work <ArrowDown size={18} />
+            </a>
+            <a class="link" href="#about">
+              About me <ArrowUpRight size={18} />
+            </a>
+          </div>
+        </div>
+        <Art client:idle />
+        <a class="scroll mono" href="#work">
+          <Mouse size={19} />
+          Scroll to explore
+        </a>
+      </section>
+      <div class="wrap">
+        <section id="work">
+          <div class="sectionhead">
+            <h2>
+              Selected work<em>.</em>
+            </h2>
+            <span class="mono">Concept projects</span>
+          </div>
+          {p.projects.map((project, i) => (
+            <article class="project">
+              <button
+                class={'mockup ' + project.image}
+                aria-label={'View ' + project.title + ' project'}
+                data-open={i}
+              >
+                <img
+                  src={'/images/' + project.image + '.svg'}
+                  loading="lazy"
+                  alt=""
+                  width="900"
+                  height="560"
+                />
+              </button>
+              <div>
+                <p class="mono">{project.kind}</p>
+                <h3>{project.title}</h3>
+                <div class="tags">
+                  {project.stack.map((tag) => (
+                    <span>{tag}</span>
+                  ))}
+                </div>
+                <button class="link" data-open={i}>
+                  View project <ArrowUpRight size={18} />
+                </button>
+              </div>
+              <dialog aria-label={project.title}>
+                <form method="dialog">
+                  <button aria-label="Close project">
+                    <X />
+                  </button>
+                </form>
+                <img
+                  src={'/images/' + project.image + '.svg'}
+                  alt={project.kind + ' concept'}
+                  loading="lazy"
+                  width="900"
+                  height="560"
+                />
+                <h3>{project.title}</h3>
+                <p>{project.story}</p>
+                {project.live && <a href={project.live}>Live site</a>}
+                {project.source && <a href={project.source}>Source code</a>}
+              </dialog>
+            </article>
+          ))}
+        </section>
+        <section id="about" class="split">
+          <h2>
+            About me<em>.</em>
+          </h2>
+          <div>
+            <h3>Hi, I’m {p.name.split(' ')[0]}.</h3>
+            <p>{p.bio}</p>
+            {p.resume && (
+              <a class="btn" href={p.resume} download>
+                Résumé <ArrowDown />
+              </a>
+            )}
+          </div>
+        </section>
+        <section id="expertise">
+          <h2>
+            Expertise<em>.</em>
+          </h2>
+          {expertise.map(([Icon, name, desc]) => (
+            <div class="row">
+              <Icon />
+              <h3>{name}</h3>
+              <p>{desc}</p>
+            </div>
+          ))}
+        </section>
+        <section id="stack">
+          <div class="sectionhead">
+            <h2>
+              Tech stack<em>.</em>
+            </h2>
+            <div class="filters flex flex-wrap gap-2">
+              {['All', ...Object.keys(tools)].map((key, i) => (
+                <button aria-pressed={i === 0} data-filter={key}>
+                  {key}
+                </button>
+              ))}
+            </div>
+          </div>
+          <ul class="tech flex flex-wrap gap-3">
+            {Object.entries(tools).map(([group, list]) =>
+              list.map((tool) => (
+                <li data-group={group}>
+                  <img
+                    src={
+                      '/images/' +
+                      tool.toLowerCase().replaceAll(' ', '').replaceAll('.', '') +
+                      '.svg'
+                    }
+                    width="25"
+                    height="25"
+                    alt=""
+                  />
+                  {tool}
+                </li>
+              )),
+            )}
+          </ul>
+        </section>
+        <section id="experience">
+          <div class="sectionhead">
+            <h2>
+              Experience<em>.</em>
+            </h2>
+            <span class="mono">Sample timeline</span>
+          </div>
+          {p.experience.map(([date, title, desc]) => (
+            <div class="row">
+              <time>{date}</time>
+              <h3>{title}</h3>
+              <p>{desc}</p>
+            </div>
+          ))}
+        </section>
+        <section id="process" class="split">
+          <h2>
+            My process<em>.</em>
+          </h2>
+          <div>
+            {process.map(([title, body]) => (
+              <details>
+                <summary>
+                  {title}
+                  <Plus />
+                </summary>
+                <p>{body}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+        <section id="contact">
+          <h2>
+            Let’s talk<em>.</em>
+          </h2>
+          <div class="flex flex-wrap gap-5 items-center">
+            <a class="link" href={'mailto:' + p.email}>
+              {p.email} <ArrowUpRight />
+            </a>
+            <Copy email={p.email} client:load />
+          </div>
+          {p.github && <a href={p.github}>GitHub</a>}{' '}
+          {p.linkedin && <a href={p.linkedin}>LinkedIn</a>}
+        </section>
+        <footer class="flex justify-between items-center">
+          <small>
+            © {new Date().getFullYear()} {p.name}
+          </small>
+          <a href="#home" class="link">
+            Back to top <ArrowUp size={16} />
+          </a>
+        </footer>
+      </div>
+    </main>
+    <script>
+      import '../interactions'
+    </script>
+  </body>
+</html>

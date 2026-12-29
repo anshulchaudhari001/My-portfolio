@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" font-family="sans-serif">
+<defs><linearGradient id="sky" x2=".2" y2="1"><stop stop-color="#9faea8"/><stop offset="1" stop-color="#e9e5d8"/></linearGradient><pattern id="slats" width="8" height="5" patternUnits="userSpaceOnUse"><rect width="6" height="5" fill="#775439"/></pattern></defs>
+<path fill="#eae6dd" d="M0 0h900v560H0z"/><text x="40" y="63" font-size="34" letter-spacing="-2">Forma®</text><text x="605" y="58">Studio　　 Projects　　 Contact</text>
+<path fill="url(#sky)" d="M40 94h820v423H40z"/>
+<path fill="#312d2a" d="M40 362 475 216 860 310V517H40Z"/>
+<path fill="url(#slats)" d="M60 330 480 220V410L60 490ZM550 278 835 330V450L550 390Z"/>
+<path fill="#d8c7af" d="M40 294 514 122V260L40 368ZM110 350 137 343V517H110ZM434 256 516 236V470H434ZM260 320 280 312V517H260Z"/>
+<path fill="#897866" d="M514 122 860 220V325L514 260ZM516 250 546 260V466H516Z"/>
+<path fill="#c9b49a" d="M40 481 510 404V517H40Z"/><path fill="#8f7968" d="M510 404 860 463V517H510Z"/>
+<text x="65" y="438" font-size="81" fill="white" letter-spacing="-5">Casa Sol</text><text x="710" y="489" fill="white">Lisbon, PT</text></svg>
