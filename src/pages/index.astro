@@ -1,10 +1,8 @@
 ---
 import '../styles/site.css'
-import Art, { Copy } from '../components/Art'
+import { Copy } from '../components/Copy'
 import {
   ArrowUpRight,
-  ArrowLeft,
-  ArrowRight,
   ArrowDown,
   ArrowUp,
   Menu,
@@ -48,13 +46,13 @@ const process = [
     <meta name="description" content={p.intro} />
     <meta name="theme-color" content="#07090e" />
     <link rel="icon" href="/mark.svg" />
-    <link rel="preload" href="/images/form0.webp" as="image" fetchpriority="high" />
   </head>
   <body>
     <a class="skip" href="#main">
       Skip to content
     </a>
     <header>
+      <span class="progress" aria-hidden="true"></span>
       <div class="wrap bar flex items-center justify-between">
         <a href="#home" class="brand flex items-center gap-3">
           <img src="/mark.svg" alt="" width="39" height="36" />
@@ -105,7 +103,28 @@ const process = [
             </a>
           </div>
         </div>
-        <Art client:idle />
+        <div class="horizon" aria-hidden="true">
+          <svg viewBox="0 0 1440 680" preserveAspectRatio="none" fill="none">
+            <defs>
+              <linearGradient id="rays">
+                <stop stop-color="#79b6ff" />
+                <stop offset=".16" stop-color="#376bff" />
+                <stop offset=".37" stop-color="#194efb" stop-opacity="0" />
+                <stop offset=".63" stop-color="#194efb" stop-opacity="0" />
+                <stop offset=".86" stop-color="#376bff" />
+                <stop offset="1" stop-color="#85bfff" />
+              </linearGradient>
+            </defs>
+            <g stroke="url(#rays)">
+              {Array.from({ length: 36 }, (_, i) => (
+                <path
+                  d={`M-15 ${195 + i * 8} C 215 ${150 + i * 12} 280 ${550 - i * 5} 710 430 S 1190 ${110 + i * 13} 1455 ${235 + i * 6}`}
+                  opacity={0.14 + 0.55 * Math.sin((i * Math.PI) / 36) ** 4}
+                />
+              ))}
+            </g>
+          </svg>
+        </div>
         <a class="scroll mono" href="#work">
           <Mouse size={19} />
           Scroll to explore
@@ -113,91 +132,60 @@ const process = [
       </section>
       <div class="wrap">
         <section id="work" aria-label="Selected work">
-          <div class="showcase">
-            <div class="wake" aria-hidden="true">
-              <svg viewBox="-300 -300 600 600" fill="none" stroke="currentColor" stroke-width=".85">
-                {Array.from({ length: 26 }, (_, i) => (
-                  <ellipse
-                    rx={256 - i * 4}
-                    ry={197 - i * 4}
-                    transform={'rotate(' + i * 4 + ') translate(' + i * 1.5 + ' 0)'}
+          <div class="sectionhead">
+            <h2>
+              Selected work<em>.</em>
+            </h2>
+            <span class="mono">Concept projects</span>
+          </div>
+          <div class="projects">
+            {p.projects.map((project, i) => (
+              <article class="project">
+                <button
+                  class={'mockup ' + project.image}
+                  aria-label={'View ' + project.title + ' project'}
+                  data-open={i}
+                >
+                  <img
+                    src={'/images/' + project.image + '.svg'}
+                    loading="lazy"
+                    alt=""
+                    width="900"
+                    height="560"
                   />
-                ))}
-              </svg>
-            </div>
-            <div class="sectionhead">
-              <h2>
-                Selected work<em>.</em>
-              </h2>
-              <div class="work-meta">
-                <span class="mono">Concept projects</span>
-                <div class="gallery-nav">
-                  <div class="orbit-line" aria-hidden="true">
-                    <b></b>
+                </button>
+                <div>
+                  <p class="mono">{project.kind}</p>
+                  <h3>{project.title}</h3>
+                  <div class="tags">
+                    {project.stack.map((tag) => (
+                      <span>{tag}</span>
+                    ))}
                   </div>
-                  <output class="mono" aria-label="Project number">
-                    1 / {p.projects.length}
-                  </output>
-                  <button aria-label="Previous project">
-                    <ArrowLeft size={20} />
-                  </button>
-                  <button aria-label="Next project">
-                    <ArrowRight size={20} />
+                  <button class="link" data-open={i}>
+                    View project <ArrowUpRight size={18} />
                   </button>
                 </div>
-              </div>
-            </div>
-            <div class="gallery-window">
-              <div class="reel">
-                {p.projects.map((project, i) => (
-                  <article class="project">
-                    <button
-                      class={'mockup ' + project.image}
-                      aria-label={'View ' + project.title + ' project'}
-                      data-open={i}
-                    >
-                      <img
-                        src={'/images/' + project.image + '.svg'}
-                        loading="lazy"
-                        alt=""
-                        width="900"
-                        height="560"
-                      />
+                <dialog aria-label={project.title}>
+                  <form method="dialog">
+                    <button aria-label="Close project">
+                      <X />
                     </button>
-                    <div>
-                      <p class="mono">{project.kind}</p>
-                      <h3>{project.title}</h3>
-                      <div class="tags">
-                        {project.stack.map((tag) => (
-                          <span>{tag}</span>
-                        ))}
-                      </div>
-                      <button class="link" data-open={i}>
-                        View project <ArrowUpRight size={18} />
-                      </button>
-                    </div>
-                    <dialog aria-label={project.title}>
-                      <form method="dialog">
-                        <button aria-label="Close project">
-                          <X />
-                        </button>
-                      </form>
-                      <img
-                        src={'/images/' + project.image + '.svg'}
-                        alt={project.kind + ' concept'}
-                        loading="lazy"
-                        width="900"
-                        height="560"
-                      />
-                      <h3>{project.title}</h3>
-                      <p>{project.story}</p>
-                      {project.live && <a href={project.live}>Live site</a>}
-                      {project.source && <a href={project.source}>Source code</a>}
-                    </dialog>
-                  </article>
-                ))}
-              </div>
-            </div>
+                  </form>
+                  <img
+                    src={'/images/' + project.image + '.svg'}
+                    alt={project.kind + ' concept'}
+                    loading="lazy"
+                    width="900"
+                    height="560"
+                  />
+                  <h3>{project.title}</h3>
+                  <p>{project.story}</p>
+                  {project.live && <a href={project.live}>Live site</a>}
+                  {project.source && <a href={project.source}>Source code</a>}
+                </dialog>
+              </article>
+            ))}
           </div>
         </section>
         <section id="about" class="split">

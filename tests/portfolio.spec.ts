@@ -13,9 +13,8 @@ for (const [width, height] of [
     })
     await page.setViewportSize({ width, height })
     await page.goto('/')
-    await page.waitForSelector('.controls', { state: 'visible' })
     await page.evaluate(() => document.fonts.ready)
-    await expect(page.locator('canvas')).toBeHidden()
+    await expect(page.locator('canvas,.stage,.gallery-nav')).toHaveCount(0)
     await expect(page).toHaveScreenshot('hero-' + width + '.png', {
       maxDiffPixelRatio: 0.02,
       mask: [page.locator('.progress')],
@@ -29,9 +28,6 @@ for (const [width, height] of [
       await page.keyboard.press('Escape')
       await expect(page.getByRole('navigation')).toBeHidden()
     }
-    await page.getByLabel('Next sculpture').click()
-    await expect(page.locator('.controls')).toContainText('Helix')
-    await page.getByLabel('Previous sculpture').click()
     await page.getByText('View my work').click()
     const trigger = page.getByRole('button', { name: 'View project', exact: true }).first()
     await trigger.focus()
@@ -54,67 +50,43 @@ for (const [width, height] of [
     }
   })
 }
-test('motion loads, pauses and resumes', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'no-preference' })
-  await page.goto('/')
-  await expect(page.locator('canvas')).toBeVisible({ timeout: 20000 })
-  await page.getByLabel('Pause animation').click()
-  await expect(page.locator('.stage img')).toBeVisible()
-  await page.getByLabel('Play animation').click()
-  await expect(page.locator('canvas')).toBeVisible()
-})
-test('fallback when WebGL is unavailable', async ({ page }) => {
-  await page.addInitScript(() => {
-    const original = HTMLCanvasElement.prototype.getContext
-    Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', {
-      value: function (type: string, ...rest: unknown[]) {
-        return type === 'webgl2' ? null : Reflect.apply(original, this, [type, ...rest])
-      },
-    })
+for (const width of [1440, 390]) {
+  test('native vertical scroll and project access at ' + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 850 })
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    const assets: string[] = []
+    page.on('request', (r) => assets.push(r.url()))
+    await page.goto('/')
+    await page.evaluate(() => document.fonts.ready)
+    const projects = page.locator('.project')
+    await expect(projects).toHaveCount(3)
+    const positions = await projects.evaluateAll((els) =>
+      els.map((el) => el.getBoundingClientRect().top + scrollY),
+    )
+    expect(positions[0]).toBeLessThan(1200)
+    for (let i = 1; i < 3; i++) expect(positions[i] - positions[i - 1]).toBeGreaterThan(250)
+    await page.getByRole('link', { name: 'View my work' }).click()
+    await expect
+      .poll(() => page.locator('#work').evaluate((e) => e.getBoundingClientRect().top))
+      .toBeLessThan(100)
+    for (const i of [0, 1, 2, 1, 0]) {
+      const card = projects.nth(i)
+      await page.evaluate((y) => scrollTo({ top: y - 140, behavior: 'instant' }), positions[i])
+      await expect
+        .poll(() => card.evaluate((e) => Math.abs(e.getBoundingClientRect().top - 140)))
+        .toBeLessThan(2)
+      await expect(card.locator('.mockup')).toBeInViewport({ ratio: 0.95 })
+      await expect(card.getByText('View project')).toBeEnabled()
+      expect(await page.evaluate(() => scrollX)).toBe(0)
+    }
+    await page.mouse.move(width / 2, 440)
+    const start = await page.evaluate(() => scrollY)
+    await page.mouse.wheel(0, 320)
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(start + 280)
+    await page.mouse.wheel(0, -320)
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeLessThan(start + 40)
+    expect(assets.filter((url) => /sculpture|form[0-9].webp|three\.module/.test(url))).toEqual([])
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await expect(page.locator('.horizon svg')).toHaveCSS('animation-name', 'none')
   })
-  await page.emulateMedia({ reducedMotion: 'no-preference' })
-  await page.goto('/')
-  await page.locator('astro-island:not([ssr]) .controls').waitFor()
-  await expect(page.locator('.stage img')).toBeVisible()
-  await expect(page.locator('canvas')).toBeHidden()
-  await page.getByLabel('Next sculpture').click()
-  await expect(page.locator('.stage img')).toHaveAttribute('src', '/images/form1.webp')
-})
-test('mobile motion is opt-in', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 })
-  await page.emulateMedia({ reducedMotion: 'no-preference' })
-  await page.goto('/')
-  await page.getByLabel('Play animation').click()
-  await expect(page.locator('canvas')).toBeVisible({ timeout: 20000 })
-})
-test('scroll gallery follows the active project in both directions', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 })
-  await page.emulateMedia({ reducedMotion: 'no-preference' })
-  await page.addInitScript(() => {
-    Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', { value: () => null })
-  })
-  await page.goto('/')
-  await page.locator('#work.cinematic').waitFor()
-  await page.getByRole('link', { name: 'View my work' }).click()
-  const number = page.getByLabel('Project number')
-  const aligned = async () => {
-    const marker = await page.locator('.stage').boundingBox()
-    const line = await page.locator('.orbit-line').boundingBox()
-    return Math.abs(marker!.y + marker!.height / 2 - line!.y - line!.height / 2)
-  }
-  await expect.poll(aligned).toBeLessThan(3)
-  await page.getByLabel('Next project').click()
-  await expect(number).toHaveText('2 / 3')
-  await page.getByRole('button', { name: 'View Forma project' }).click()
-  await expect(page.getByRole('dialog', { name: 'Forma' })).toBeVisible()
-  await page.keyboard.press('Escape')
-  await page.keyboard.press('ArrowRight')
-  await expect(number).toHaveText('3 / 3')
-  await expect(page.getByLabel('Next project')).toHaveAttribute('aria-disabled', 'true')
-  await page.getByLabel('Previous project').click()
-  await expect(number).toHaveText('2 / 3')
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  await expect(page.locator('.gallery-nav')).toBeHidden()
-  await expect(page.locator('.project[inert]')).toHaveCount(0)
-  await expect(page.locator('.stage')).toHaveCSS('transform', /matrix\(1, 0, 0, 1, 0, /)
-})
+}

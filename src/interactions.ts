@@ -1,4 +1,3 @@
-import './gallery'
 const menu = document.querySelector<HTMLButtonElement>('.menu')!
 const header = document.querySelector('header')!
 function toggle(open: boolean) {
@@ -17,13 +16,16 @@ document.addEventListener('keydown', (e) => {
 })
 const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('nav a'))
 const sections = links.map((a) => document.querySelector(a.hash)!)
+let previous = -1
 function active() {
   const current = sections.findLastIndex((s) => s.getBoundingClientRect().top < innerHeight * 0.38)
+  header.classList.toggle('solid', scrollY > 15)
+  if (previous === current) return
+  previous = current
   links.forEach((link, i) => {
     if (current === i) link.setAttribute('aria-current', 'location')
     else link.removeAttribute('aria-current')
   })
-  header.classList.toggle('solid', scrollY > 15)
 }
 active()
 window.addEventListener('scroll', active, { passive: true })
@@ -43,24 +45,21 @@ filters.forEach(
         )
     }),
 )
-if (
-  matchMedia('(prefers-reduced-motion: no-preference) and (min-width: 761px) and (pointer:fine)')
-    .matches
-) {
-  Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(
-    ([{ gsap }, { ScrollTrigger }]) => {
-      gsap.registerPlugin(ScrollTrigger)
-      gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-        document.querySelectorAll('.row,section:not(#work) h2').forEach((el) => {
-          gsap.from(el, {
-            y: 24,
-            opacity: 0.25,
-            duration: 0.65,
-            ease: 'power2.out',
-            scrollTrigger: { trigger: el, start: 'top 96%', once: true },
-          })
-        })
-      })
+// Enter once. Scrolling back, keyboard focus and deep links keep content readable.
+const motion = matchMedia('(prefers-reduced-motion: no-preference)')
+if (motion.matches && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        observer.unobserve(entry.target)
+        if (entry.boundingClientRect.top > innerHeight * 0.55) entry.target.classList.add('enter')
+      }
     },
+    { rootMargin: '0px 0px -4% 0px' },
   )
+  document
+    .querySelectorAll('.project, .row, .split>div, #contact h2')
+    .forEach((el) => observer.observe(el))
+  motion.addEventListener('change', () => observer.disconnect(), { once: true })
 }
