@@ -1,11 +1,14 @@
 ---
+import 'lenis/dist/lenis.css'
 import '../styles/site.css'
+import '../styles/navigation.css'
 import { profile as p } from '../content/profile'
 import { Copy } from './Copy'
 import { ArrowUpRight, ArrowUp, Menu, X, Search } from 'lucide-react'
 const { title, description = p.intro } = Astro.props
 const home = Astro.url.pathname === '/' ? '' : '/'
-const nav = ['Work', 'About', 'Experience', 'Journal']
+const nav = ['Home', 'Work', 'About', 'Experience', 'Journal']
+const active = Astro.url.pathname.startsWith('/work/') ? 'Work' : home ? 'Journal' : 'Home'
 ---
 
 <!doctype html>
@@ -23,19 +26,25 @@ const nav = ['Work', 'About', 'Experience', 'Journal']
       Skip to content
     </a>
     <header>
-      <div class="wrap bar">
+      <div class="bar">
         <a class="brand" href={home + '#home'} aria-label="Anshul Choudhari home">
           <img src="/mark.svg" width="46" height="34" alt="" />
           Anshul
         </a>
-        <nav id="nav" aria-label="Main">
+        <nav data-lenis-prevent id="nav" aria-label="Main">
           {nav.map((name) => (
-            <a href={home + '#' + name.toLowerCase()}>{name}</a>
+            <a
+              href={home + '#' + name.toLowerCase()}
+              aria-current={active === name ? 'location' : undefined}
+            >
+              {name}
+            </a>
           ))}
         </nav>
         <div class="commands">
           <button aria-label="Find a project or section" title="Search (Ctrl or ⌘ K)" class="find">
-            <Search size={20} />
+            <Search size={18} />
+            <kbd aria-hidden="true">Ctrl K</kbd>
           </button>
           <a class="pill" href="#contact">
             Let's talk <ArrowUpRight size={17} />
@@ -46,9 +55,9 @@ const nav = ['Work', 'About', 'Experience', 'Journal']
           </button>
         </div>
       </div>
-      <div class="progress"></div>
     </header>
-    <dialog class="search" aria-label="Quick navigation">
+    <div class="progress" aria-hidden="true"></div>
+    <dialog data-lenis-prevent class="search" aria-label="Quick navigation">
       <form method="dialog">
         <button aria-label="Close search">
           <X />

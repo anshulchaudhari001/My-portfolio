@@ -69,6 +69,8 @@ for (const width of [1440, 390]) {
     await expect
       .poll(() => page.locator('#work').evaluate((e) => e.getBoundingClientRect().top))
       .toBeLessThan(100)
+    // Complete the anchor animation before simulating instant jumps between cards.
+    await expect(page.locator('html')).not.toHaveClass(/lenis-scrolling/)
     for (const i of [0, 1, 2, 1, 0]) {
       const card = projects.nth(i)
       await page.evaluate((y) => scrollTo({ top: y - 140, behavior: 'instant' }), positions[i])
@@ -189,4 +191,32 @@ test('keyboard search connects case studies, journal entries and samples', async
   )
   await page.getByRole('link', { name: /Try the DevTrack sample/ }).click()
   await expect(page.getByRole('dialog', { name: 'DevTrack' })).toBeVisible()
+})
+
+test('Lenis follows navigation, honors motion preferences, and filters search', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/')
+  const root = page.locator('html')
+  await expect(root).toHaveClass(/lenis/)
+  const nav = page.getByRole('navigation')
+  await nav.getByText('About').click()
+  await expect(page).toHaveURL(/#about$/)
+  await expect(nav.getByText('About')).toHaveAttribute('aria-current', 'location')
+  await expect
+    .poll(() => page.locator('#about').evaluate((el) => Math.round(el.getBoundingClientRect().top)))
+    .toBe(90)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(root).not.toHaveClass(/lenis/)
+  await page.getByLabel('Find a project or section').click()
+  await page.getByRole('searchbox').fill('hcp')
+  await expect(page.getByRole('dialog').getByRole('link')).toHaveCount(1)
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('dialog')).toBeHidden()
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.getByLabel('Toggle menu').click()
+  await nav.getByText('Work').click()
+  await expect(nav).toBeHidden()
+  await expect(page).toHaveURL(/#work$/)
 })

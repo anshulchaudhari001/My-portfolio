@@ -1,4 +1,4 @@
-export {}
+import './scroll'
 
 const menu = document.querySelector<HTMLButtonElement>('.menu')!
 const header = document.querySelector('header')!
@@ -6,7 +6,17 @@ function toggle(open: boolean) {
   header.classList.toggle('open', open)
   menu.setAttribute('aria-expanded', String(open))
 }
-menu.onclick = () => toggle(!header.classList.contains('open'))
+const navLinks = Array.from(header.querySelectorAll<HTMLAnchorElement>('nav a'))
+menu.onclick = () => {
+  const opening = !header.classList.contains('open')
+  toggle(opening)
+  if (opening) navLinks[0].focus({ preventScroll: true })
+}
+matchMedia('(max-width:960px)').addEventListener('change', () => toggle(false))
+header.addEventListener('focusout', (event) => {
+  if (event.relatedTarget instanceof Node && !header.contains(event.relatedTarget)) toggle(false)
+})
+
 document.addEventListener('click', (event) => {
   if (event.target instanceof Node && !menu.contains(event.target)) toggle(false)
 })
@@ -27,9 +37,15 @@ function openSearch() {
   search.showModal()
   input.focus()
 }
+input.oninput = filter
+if (/Mac|iPhone|iPad/.test(navigator.platform)) find.querySelector('kbd')!.textContent = '⌘ K'
 find.onclick = openSearch
 options.forEach((link) => (link.onclick = () => search.close()))
 input.onkeydown = (e) => {
+  if (e.key === 'Escape') {
+    e.preventDefault()
+    search.close()
+  }
   if (e.key === 'Enter') options.find((link) => !link.hidden)?.click()
 }
 document.addEventListener('keydown', (e) => {
@@ -42,10 +58,27 @@ document.addEventListener('keydown', (e) => {
     openSearch()
   }
 })
+const sections = navLinks.map((link) => document.getElementById(link.hash.slice(1)))
+let current = -1
 function update() {
+  if (sections[0]) {
+    const index = sections.findLastIndex(
+      (section) =>
+        section && section.getBoundingClientRect().top <= Math.min(innerHeight * 0.4, 320),
+    )
+    if (index !== current) {
+      current = index
+      navLinks.forEach((link, i) => {
+        if (i === index) link.setAttribute('aria-current', 'location')
+        else link.removeAttribute('aria-current')
+      })
+    }
+  }
+
   header.classList.toggle('solid', scrollY > 25)
 }
 update()
+addEventListener('resize', update)
 addEventListener('scroll', update, { passive: true })
 const motion = matchMedia('(prefers-reduced-motion:no-preference)')
 const filters = document.querySelectorAll<HTMLButtonElement>('[data-filter]')
